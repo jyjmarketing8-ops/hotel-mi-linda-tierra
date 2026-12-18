@@ -165,8 +165,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cut .pr{font:700 19px/1 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;color:var(--laton);white-space:nowrap}.cut.star .pr{font-size:clamp(24px,2.6vw,32px)}
 .cut .tag{font-weight:500;color:var(--toro-t);font-size:15px}
 .cut p{color:var(--mute);font-size:16px}
-@media(max-width:960px){.cuts{grid-template-columns:1fr 1fr}.cut,.cut.star,.cut:nth-child(n+4){grid-column:span 1;grid-row:auto}.cut.star{grid-column:1/-1}.cut.star .ph{min-height:260px}}
-@media(max-width:560px){.cuts{grid-template-columns:1fr}.cut.star h3{font-size:26px}.cut.star .ph,.cut.star .ph.np{min-height:0;aspect-ratio:5/2}}
+@media(max-width:960px){.cuts{grid-template-columns:1fr 1fr}.cut,.cut.star,.cut:nth-child(n+4){grid-column:span 1;grid-row:auto}.cut.star{grid-column:1/-1}.cut.star .ph{min-height:260px}.cut.star .ph:not(.np){min-height:0;aspect-ratio:16/9;flex:none}}
+@media(max-width:560px){.cuts{grid-template-columns:1fr}.cut.star h3{font-size:26px}.cut.star .ph{min-height:0}.cut.star .ph:not(.np){aspect-ratio:4/3}.cut.star .ph.np{aspect-ratio:5/2}}
 
 /* Guía de términos */
 .terms{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
@@ -221,6 +221,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 .fine{margin-top:28px;color:var(--mute);font-size:14px}
+.cred{margin-top:8px;color:var(--mute);font-size:14px}.cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:max-content;text-decoration:underline;text-underline-offset:3px}
+.cred ul{margin:4px 0 10px;padding-left:18px;display:grid;gap:4px;line-height:1.45}.cred a{color:var(--crema)}
 </style>
 <section class="band" id="carta"><div class="wrap">
   <div class="ctop">
@@ -229,7 +231,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
   <div class="tabs" role="tablist" aria-label="Categorías de la carta" id="tabs"></div>
   <div id="menu"></div>
-  <p class="fine" id="aiNote" hidden>Las fotos de platos son referenciales mientras actualizamos la galería con fotos de nuestra cocina.</p>
+  <p class="fine" id="aiNote" hidden>Las fotos de platos son referenciales (de bancos de imágenes libres) mientras tomamos fotos de nuestra cocina.</p>
+  <details class="cred" id="cred" hidden><summary>Créditos de las fotos</summary><ul id="credList"></ul>
+    <p>Fotos de Wikimedia Commons, recortadas y con ajuste de color. Las adaptadas de fotos CC BY-SA se comparten con la misma licencia.</p></details>
 </div></section>
 
 <!-- ===== Desde nuestra cocina (fotos reales; se muestra solo si GALERIA tiene fotos) ===== -->
@@ -400,6 +404,7 @@ const CONFIG={
   hotel:'../index.html',             // al mover a su propio dominio: URL del sitio del hotel
   horario:'',                        // PENDIENTE: p. ej. 'Martes a domingo, 12:00 m. a 10:00 p. m.'
   reservasEndpoint:'',               // Opcional: URL que recibe la reserva (Supabase, Formspree, Google Apps Script). Vacío = se confirma por WhatsApp.
+  creditos:false,                    // true = muestra "Créditos de las fotos" bajo la carta (obligatorio al publicar con fotos CC BY / CC BY-SA)
   redes:{instagram:'https://www.instagram.com/torobravoresta/',facebook:'https://www.facebook.com/profile.php?id=61595210606998',tiktok:''}
 };
 
@@ -438,9 +443,26 @@ const MENU=[
     {s:'Gaseosas y cervezas',items:[{n:'Gaseosa en botella',p:1900},{n:'Gaseosa 600 ml',p:2200},{n:'Cerveza nacional',p:2000},{n:'Cerveza premium',p:2500},{n:'Cerveza importada',p:3500}]}]}
 ];
 /* Fotos: archivo en img/platos/ con el nombre exacto del plato (o de la categoría, p. ej. 'Bebidas', para una foto de encabezado).
-   ia:true muestra el aviso de fotos referenciales. */
+   ref:1 = foto referencial (no es de nuestra cocina): muestra el aviso. cr = créditos (autor, licencia y fuente), obligatorios en fotos CC BY / CC BY-SA.
+   Hoy todas son fotos libres de Wikimedia Commons, recortadas y con ajuste de color. Al tener fotos propias, reemplazá el archivo y quitá ref y cr. */
 const FOTOS={
-  // 'Rib Eye Premium Angus':{f:'rib-eye.jpg',ia:true},
+  'Rib Eye Premium Angus':{f:'rib-eye.jpg',ref:1,cr:{a:'Tim Reckmann',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Medium-rare_Steak_mit_Kr%C3%A4utern.jpg'}},
+  'Gallón Sancarleño':{f:'gallon-sancarleno.jpg',ref:1,cr:{a:'jeffreyw',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Flat_iron_steak_with_chimichurri_(9680394407).jpg'}},
+  'Toro Bravo Black':{f:'toro-bravo-black.jpg',ref:1,cr:{a:'Guilhem Vellut from Paris, France',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Hamburger_Montagnard,_Bistro_Burger,_Montparnasse,_Paris_003.jpg'}},
+  'Las Ahumadas del Toro':{f:'las-ahumadas.jpg',ref:1,cr:{a:'WordRidden from Brighton, United Kingdom',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Glacier_Brewhouse_-_BBQ_ribs_(2855239227).jpg'}},
+  'Medallones La Embestida':{f:'la-embestida.jpg',ref:1,cr:{a:'Nemracc',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Inn,_Gasthaus_Heinemann_in_Bremke-Gleichen.jpg'}},
+  'Anzuelo Bravo':{f:'anzuelo-bravo.jpg',ref:1,cr:{a:'Dtarazona',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Ceviche_de_pescado_y_langostinos_05082009.JPG'}},
+  'Capricho Rojo Toro Bravo':{f:'capricho-rojo.jpg',ref:1,cr:{a:'Kgbo',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Pok%C3%A9_at_Motto_Motto_Japanese_Kitchen,_Pacific_Fair.jpg'}},
+  'Tapas Bravas de Salmón':{f:'tapas-salmon.jpg',ref:1,cr:{a:'Habi92',l:'CC BY-SA 3.0',lu:'https://creativecommons.org/licenses/by-sa/3.0/',src:'https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BA%D1%82%D0%B5%D0%B9%D0%BB%D0%B8_%D1%85%D0%B0%D0%BF%D0%BA%D0%B8_%D1%81%D1%8A%D1%81_%D1%81%D1%8C%D0%BE%D0%BC%D0%B3%D0%B0.jpg'}},
+  'Oro Bravo de la Huerta':{f:'oro-bravo.jpg',ref:1,cr:{a:'Emnamizouni',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Pumpkin_soup_.jpg'}},
+  'Mar y Bravura':{f:'mar-y-bravura.jpg',ref:1,cr:{a:'Missvain',l:'CC BY 4.0',lu:'https://creativecommons.org/licenses/by/4.0/',src:'https://commons.wikimedia.org/wiki/File:Princess_Seafood_Restaurant_-_2021-08-22_-_Sarah_Stierch_11.jpg'}},
+  'Bocados Bravos de Yuca y Res':{f:'bocados-yuca.jpg',ref:1,cr:{a:'Andy Li',l:'CC0',lu:'https://creativecommons.org/publicdomain/zero/1.0/',src:'https://commons.wikimedia.org/wiki/File:Arancini_Al_Ragu%27_-_Giuseppes_2026-06-11.jpg'}},
+  'Secreto del Toro':{f:'secreto-del-toro.jpg',ref:1,cr:{a:'Michele Frazier from USA',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Bacon-wrapped_Chicken_Breast_(10508565854).jpg'}},
+  'Gran Milanesa de la Estancia':{f:'milanesa.jpg',ref:1,cr:{a:'Chris Woodrich',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Milanesa_de_pollo,_La_Hacienda,_Leamington,_Ontario,_2026-10-24_02.jpg'}},
+  'Salmón de Pura Raza':{f:'salmon-pura-raza.jpg',ref:1,cr:{a:'FASTILY',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Seared_Salmon_1_2019-06-12.jpg'}},
+  'Esencia de Salmón y Eneldo':{f:'salmon-eneldo.jpg',ref:1,cr:{a:'inazakira',l:'CC BY-SA 2.0',lu:'https://creativecommons.org/licenses/by-sa/2.0/',src:'https://commons.wikimedia.org/wiki/File:Fresh_Pan-Seared_Salmon_PastaFresh_Pan-Seared_Salmon_Pasta.jpg'}},
+  'La Cosecha Verde del Toro':{f:'cosecha-verde.jpg',ref:1,cr:{a:'Rooey202',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Ravioli_Pasta_Salad.jpg'}},
+  'Bebidas':{f:'cocteles.jpg',ref:1,cr:{a:'Missvain',l:'CC BY 4.0',lu:'https://creativecommons.org/licenses/by/4.0/',src:'https://commons.wikimedia.org/wiki/File:Aperol_Spritz_-_Santa_Ynez_Kitchen_-_Sarah_Stierch.jpg'}},
 };
 /* Galería "Desde nuestra cocina": fotos reales en img/galeria/. f = archivo, t = pie de foto, a = descripción para lectores de pantalla.
    Si se sabe el plato exacto, conviene además ponerlo en FOTOS para que salga junto a su precio en la carta. */
@@ -464,12 +486,14 @@ const cuts=all.filter(i=>i.cut).sort((a,b)=>(b.star||0)-(a.star||0));
 $('cuts').innerHTML=cuts.map(i=>{
   const f=FOTOS[i.n];
   return `<article class="cut${i.star?' star':''}">
-    <div class="ph${f?'':' np'}">${f?`<img src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy">${f.ia?'<span class="ai">Foto referencial</span>':''}`:`<i aria-hidden="true">${esc(i.n)}</i>`}</div>
+    <div class="ph${f?'':' np'}">${f?`<img src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy">${f.ref?'<span class="ai">Foto referencial</span>':''}`:`<i aria-hidden="true">${esc(i.n)}</i>`}</div>
     <div class="bd"><div class="row"><h3>${esc(i.n)}</h3><span class="pr">${col(i.p)}</span></div>
     ${i.x?`<span class="tag">${esc(i.x)}</span>`:''}${i.star?'<span class="tag">El corte insignia de la casa</span>':''}
     ${i.d?`<p>${esc(i.d)}</p>`:''}</div></article>`}).join('');
 
-if(Object.values(FOTOS).some(f=>f.ia))$('aiNote').hidden=false;
+if(Object.values(FOTOS).some(f=>f.ref))$('aiNote').hidden=false;
+const creds=Object.entries(FOTOS).filter(([,f])=>f.cr);
+if(CONFIG.creditos&&creds.length){$('cred').hidden=false;$('credList').innerHTML=creds.map(([n,f])=>`<li><b>${esc(n)}:</b> foto de <a href="${esc(f.cr.src)}" target="_blank" rel="noopener">${esc(f.cr.a)}</a>, <a href="${esc(f.cr.lu)}" target="_blank" rel="noopener">${esc(f.cr.l)}</a></li>`).join('')}
 
 /* --- Carta con pestañas --- */
 const dish=i=>{const f=FOTOS[i.n];return `<div class="dish${f?' wp':''}">${f?`<img class="th" src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy" width="80" height="80">`:''}<h4>${esc(i.n)}${i.x?`<em>${esc(i.x)}</em>`:''}</h4><span class="pr">${col(i.p)}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`};
