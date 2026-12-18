@@ -13,11 +13,11 @@ Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias 
 
 ## Datos editables (en el `<script>` al final)
 - `CONFIG.whatsapp` — `50689803030` (8980 3030), WhatsApp de reservas.
-- `CONFIG.horario`, `CONFIG.horas` — **Pendiente:** horario real y horas de reserva.
+- `CONFIG.horario` — **Pendiente:** horario real. La hora de la reserva es libre (campo de hora) hasta tener el horario.
 - `CONFIG.reservasEndpoint` — opcional: URL que recibe la reserva en JSON (Supabase, Formspree, Google Apps Script). Vacío = la reserva se envía y confirma por WhatsApp.
 - `CONFIG.redes`, `CONFIG.mapa`, `CONFIG.hotel`.
 - `MENU` — la carta (fuente: Menú de Cartilla). `cut:1` la muestra en "Cortes del Toro"; `star:1` es el corte insignia.
-- `FOTOS` — foto por plato en `img/platos/`. `ia:true` muestra la etiqueta "Foto referencial".
+- `FOTOS` — foto por plato en `img/platos/` (clave = nombre exacto del plato; también `Bebidas` para la foto de encabezado). Los 5 cortes salen grandes; el resto, como miniatura en la carta. `ia:true` muestra el aviso de fotos referenciales.
 - `REVIEWS` — solo reseñas reales con permiso; vacío = la sección no se muestra.
 
 ## Reglas

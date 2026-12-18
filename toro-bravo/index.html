@@ -186,8 +186,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tabs button[aria-selected=true]{background:var(--crema);color:var(--monte)}
 .cat{padding-top:36px}
 .cat>h3{font-size:clamp(26px,3vw,34px);margin-bottom:4px}
-.cat>.sub{font:italic 600 20px 'Playfair Display',serif;color:var(--laton);margin:26px 0 4px}
+.cat .sub{font:italic 600 20px 'Playfair Display',serif;color:var(--laton);margin:26px 0 4px}
 .dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 0;border-bottom:1px dotted #3b5a4f}
+.dish.wp{grid-template-columns:80px minmax(0,1fr) auto;gap:4px 16px}
+.dish .th{grid-row:span 2;width:80px;height:80px;border-radius:4px;object-fit:cover;background:var(--hoja)}
+.dish.wp p{grid-column:2/-1}
+.cat .ban{width:100%;aspect-ratio:21/7;object-fit:cover;border-radius:6px;margin:16px 0 8px}
 .dish h4{margin:0;font:700 21px/1.25 'Playfair Display',serif}
 .dish h4 em{font:italic 500 16px 'Playfair Display',serif;color:var(--laton);margin-left:6px}
 .dish .pr{font:700 20px/1.25 'Playfair Display',serif;color:var(--laton);white-space:nowrap}
@@ -268,7 +272,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="fld"><span id="lPax">Personas</span>
           <div class="pp" role="group" aria-labelledby="lPax"><button type="button" id="pMinus" aria-label="Una persona menos">−</button><output id="rPax" aria-live="polite">2</output><button type="button" id="pPlus" aria-label="Una persona más">+</button></div></div>
         <label class="fld">Fecha<input id="rDate" type="date" required><small id="eDate"></small></label>
-        <label class="fld">Hora<select id="rTime" required></select></label>
+        <label class="fld">Hora<input id="rTime" type="time" value="19:00" required></label>
         <label class="fld full">Ocasión<select id="rOcc"><option>Cena</option><option>Almuerzo</option><option>Cumpleaños</option><option>Aniversario</option><option>Almuerzo o cena de trabajo</option><option>Celebración o grupo</option><option>Otra</option></select></label>
         <label class="fld full">Notas (opcional)<textarea id="rNote" placeholder="Alergias, silla para bebé, huésped del hotel…"></textarea></label>
       </div>
@@ -338,7 +342,6 @@ const CONFIG={
   mapa:'https://www.google.com/maps/search/?api=1&query=Restaurante+Toro+Bravo+Hotel+Mi+Linda+Tierra+Ciudad+Quesada',
   hotel:'../index.html',             // al mover a su propio dominio: URL del sitio del hotel
   horario:'',                        // PENDIENTE: p. ej. 'Martes a domingo, 12:00 m. a 10:00 p. m.'
-  horas:['12:00','12:30','13:00','13:30','14:00','18:00','18:30','19:00','19:30','20:00','20:30'], // PENDIENTE: ajustar al horario real
   reservasEndpoint:'',               // Opcional: URL que recibe la reserva (Supabase, Formspree, Google Apps Script). Vacío = se confirma por WhatsApp.
   redes:{instagram:'https://www.instagram.com/torobravoresta/',facebook:'https://www.facebook.com/profile.php?id=61595210606998',tiktok:''}
 };
@@ -377,7 +380,8 @@ const MENU=[
     {s:'Refrescos',items:[{n:'Fresco natural',p:1800},{n:'Tropicales y tés fríos',p:1900},{n:'Limonadas',p:2200},{n:'Batidos',p:2200}]},
     {s:'Gaseosas y cervezas',items:[{n:'Gaseosa en botella',p:1900},{n:'Gaseosa 600 ml',p:2200},{n:'Cerveza nacional',p:2000},{n:'Cerveza premium',p:2500},{n:'Cerveza importada',p:3500}]}]}
 ];
-/* Fotos de platos: agregá el archivo en img/platos/ y su nombre aquí. ia:true muestra "Foto referencial". */
+/* Fotos: archivo en img/platos/ con el nombre exacto del plato (o de la categoría, p. ej. 'Bebidas', para una foto de encabezado).
+   ia:true muestra el aviso de fotos referenciales. */
 const FOTOS={
   // 'Rib Eye Premium Angus':{f:'rib-eye.jpg',ia:true},
 };
@@ -405,13 +409,13 @@ $('cuts').innerHTML=cuts.map(i=>{
 if(Object.values(FOTOS).some(f=>f.ia))$('aiNote').hidden=false;
 
 /* --- Carta con pestañas --- */
-const dish=i=>`<div class="dish"><h4>${esc(i.n)}${i.x?`<em>${esc(i.x)}</em>`:''}</h4><span class="pr">${col(i.p)}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`;
+const dish=i=>{const f=FOTOS[i.n];return `<div class="dish${f?' wp':''}">${f?`<img class="th" src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy" width="80" height="80">`:''}<h4>${esc(i.n)}${i.x?`<em>${esc(i.x)}</em>`:''}</h4><span class="pr">${col(i.p)}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`};
 $('tabs').innerHTML=MENU.map((c,k)=>`<button role="tab" id="t-${c.id}" aria-controls="m-${c.id}" aria-selected="${k===0}" tabindex="${k===0?0:-1}">${esc(c.t)}</button>`).join('');
 $('menu').innerHTML=MENU.map((c,k)=>{
   let body=c.note?`<p class="lead">${esc(c.note)}</p>`:'';
   if(c.items&&c.items.length)body+=`<div class="cols">${c.items.map(dish).join('')}</div>`;
   if(c.groups)body+=(c.cols?`<div class="cols">`:'')+c.groups.map(g=>`<div><p class="sub">${esc(g.s)}</p>${g.items.map(dish).join('')}</div>`).join('')+(c.cols?'</div>':'');
-  return `<div class="cat" role="tabpanel" id="m-${c.id}" aria-labelledby="t-${c.id}" ${k?'hidden':''}><h3>${esc(c.t)}</h3>${body}</div>`}).join('');
+  return `<div class="cat" role="tabpanel" id="m-${c.id}" aria-labelledby="t-${c.id}" ${k?'hidden':''}><h3>${esc(c.t)}</h3>${FOTOS[c.t]?`<img class="ban" src="img/platos/${esc(FOTOS[c.t].f)}" alt="${esc(c.t)} de Toro Bravo" loading="lazy">`:''}${body}</div>`}).join('');
 const tabs=[...$('tabs').children];
 function pick(b,focus){tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});if(focus)b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b)});
@@ -424,7 +428,6 @@ const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).t
 const h12=t=>{let [h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${pm?'p. m.':'a. m.'}`};
 const today=new Date();today.setHours(0,0,0,0);
 $('rDate').min=ymd(today);$('rDate').value=ymd(today);
-$('rTime').innerHTML=CONFIG.horas.map(t=>`<option value="${t}"${t==='19:00'?' selected':''}>${h12(t)}</option>`).join('');
 let pax=2;const setPax=n=>{pax=Math.max(1,Math.min(40,n));$('rPax').textContent=pax};
 $('pMinus').onclick=()=>setPax(pax-1);$('pPlus').onclick=()=>setPax(pax+1);
 document.querySelectorAll('[data-occ]').forEach(a=>a.addEventListener('click',()=>{$('rOcc').value=a.dataset.occ;if(a.dataset.occ!=='Cena')setPax(Math.max(pax,8))}));
@@ -436,9 +439,10 @@ function check(){
     err($('rDate'),'eDate',!d||d<ymd(today)?'Elegí una fecha de hoy en adelante.':'')];
   return ok.every(Boolean);
 }
+const h12s=t=>t?h12(t):'Por confirmar';
 function data(){return{nombre:$('rName').value.trim(),telefono:$('rTel').value.trim(),personas:pax,fecha:$('rDate').value,hora:$('rTime').value,ocasion:$('rOcc').value,notas:$('rNote').value.trim()}}
 function msg(r){return ['Hola, Toro Bravo. Quisiera reservar una mesa:',`• Nombre: ${r.nombre}`,`• Teléfono: ${r.telefono}`,`• Personas: ${r.personas}`,
-  `• Fecha: ${nice(r.fecha)}`,`• Hora: ${h12(r.hora)}`,`• Ocasión: ${r.ocasion}`,r.notas?`• Notas: ${r.notas}`:'','¡Gracias!'].filter(Boolean).join('\n')}
+  `• Fecha: ${nice(r.fecha)}`,`• Hora: ${h12s(r.hora)}`,`• Ocasión: ${r.ocasion}`,r.notas?`• Notas: ${r.notas}`:'','¡Gracias!'].filter(Boolean).join('\n')}
 $('rform').addEventListener('submit',async e=>{
   e.preventDefault();if(!check()){$('rform').querySelector('[aria-invalid=true]').focus();return}
   const r=data();let saved=false;const link=waLink(msg(r));
@@ -448,7 +452,7 @@ $('rform').addEventListener('submit',async e=>{
     try{const res=await fetch(CONFIG.reservasEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});saved=res.ok}catch(_){saved=false}
     $('rSend').disabled=false;$('rSend').textContent='Confirmar por WhatsApp';
   }
-  $('rSum').innerHTML=[['Nombre',r.nombre],['Personas',r.personas],['Fecha',nice(r.fecha)],['Hora',h12(r.hora)],['Ocasión',r.ocasion]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('rSum').innerHTML=[['Nombre',r.nombre],['Personas',r.personas],['Fecha',nice(r.fecha)],['Hora',h12s(r.hora)],['Ocasión',r.ocasion]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('rDoneTxt').textContent=saved?`¡Gracias, ${r.nombre.split(' ')[0]}! Recibimos tu solicitud. Te confirmamos al ${r.telefono} en breve.`
     :'Abrimos WhatsApp con tu solicitud. Enviá el mensaje al 8980 3030 y te confirmamos la mesa ahí mismo.';
   $('rWa').textContent=saved?'Escribirnos por WhatsApp':'Abrir WhatsApp de nuevo';
