@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hotel Mi Linda Tierra</title>
+<title>Hotel Mi Linda Tierra · Hotel en Ciudad Quesada, San Carlos</title>
 <meta name="description" content="Hotel en Ciudad Quesada, San Carlos. Habitaciones Standard, Deluxe y Familiares, piscinas, jacuzzi, gimnasio, salón de eventos y Pet Friendly.">
+<meta name="theme-color" content="#506838">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hotel Mi Linda Tierra · Ciudad Quesada, San Carlos">
+<meta property="og:description" content="Habitaciones Standard, Deluxe y Familiares, Pet Friendly, restaurante Toro Bravo y salón de eventos. Reservá directo con nosotros.">
+<meta property="og:image" content="img/edificio-deluxe.jpg">
+<meta property="og:locale" content="es_CR">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Hotel","name":"Hotel Mi Linda Tierra",
+ "description":"Hotel en Ciudad Quesada, San Carlos, con habitaciones Standard, Deluxe y Familiares, Pet Friendly, restaurante y salón de eventos.",
+ "image":"img/edificio-deluxe.jpg","telephone":"+506 8521 2626","foundingDate":"2001","numberOfRooms":37,"petsAllowed":true,
+ "address":{"@type":"PostalAddress","addressLocality":"Ciudad Quesada","addressRegion":"Alajuela","addressCountry":"CR"},
+ "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueo","value":true},{"@type":"LocationFeatureSpecification","name":"Desayuno","value":true},{"@type":"LocationFeatureSpecification","name":"Aire acondicionado","value":true}],
+ "containsPlace":[{"@type":"Restaurant","name":"Toro Bravo","servesCuisine":"Steakhouse","telephone":"+506 8980 3030","url":"toro-bravo/"},{"@type":"EventVenue","name":"Platanar Salón & Eventos"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +80,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
   <div class="dh"><img src="img/logo_color.png" alt="Hotel Mi Linda Tierra"><button class="dx" id="mClose" type="button" aria-label="Cerrar menú">×</button></div>
   <ul class="dl">
     <li><a href="#platanar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c6 0 13-5 14-15C10 5 5 11 5 19Zm0 0 7-7"/></svg><span><b>Salón de eventos Platanar</b><small>Reuniones, celebraciones y empresas</small></span></a></li>
-    <li><a href="#toro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8"/></svg><span><b>Restaurante Toro Bravo</b><small>Gastronomía con identidad sancarleña</small></span></a></li>
+    <li><a href="#toro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8"/></svg><span><b>Restaurante Toro Bravo</b><small>La casa de la carne en San Carlos</small></span></a></li>
     <li><a href="#nosotros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10M10 20v-5h4v5"/></svg><span><b>Quiénes somos</b><small>Nuestra historia desde 2001</small></span></a></li>
     <li><a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span><b>Contacto</b><small>WhatsApp 8521 2626</small></span></a></li>
     <li><a href="#ubicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Ubicación</b><small>Ciudad Quesada, San Carlos</small></span></a></li>
@@ -91,6 +105,14 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .book .btn{width:100%}.ota{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ota .btn{min-height:44px;font-size:14px}
 .note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+.fld input.bad{border-color:#b3261e}
+.book .done{display:none}.book.sent .fields{display:none}.book.sent .done{display:block}
+.steps{list-style:none;counter-reset:s;margin:6px 0 16px;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:2px 12px;font-size:14px}
+.steps li::before{content:counter(s);grid-row:span 4;width:32px;height:32px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-weight:600}
+.steps b{font-size:15px}.steps span{color:var(--mute)}.steps .btn{margin-top:8px;min-height:44px;font-size:14px}
+.pay{margin:6px 0 0;display:grid;gap:6px}.pay div{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.pay dt{color:var(--mute)}.pay dd{margin:0;font-weight:600;text-align:right;word-break:break-all}.pay a{color:var(--olive)}
 @media(max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr;padding-top:120px}}
 </style>
 <section class="hero" id="inicio">
@@ -101,21 +123,35 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
       <h1>Nuestra tierra nos da identidad.<span>Nuestra hospitalidad hace que quieras volver.</span></h1>
     </div>
     <form class="book" id="reservar" novalidate>
-      <h3>Consultá disponibilidad</h3>
+      <div class="fields">
+      <h3>Reservá tu habitación</h3>
       <div class="g2">
         <label class="fld">Llegada<input type="date" id="in" required></label>
         <label class="fld">Salida<input type="date" id="out" required></label>
         <label class="fld">Huéspedes<select id="pax"></select></label>
         <label class="fld">Habitación<select id="room"></select></label>
+        <label class="fld">Nombre<input id="gName" autocomplete="name" required></label>
+        <label class="fld">Teléfono / WhatsApp<input id="gTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required></label>
       </div>
       <label class="chk"><input type="checkbox" id="pet"> Viajo con mi mascota</label>
       <p class="sum" id="sum" aria-live="polite"></p>
-      <button class="btn wa" type="submit" id="goWa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>Reservar por WhatsApp</button>
+      <button class="btn wa" type="submit" id="goWa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>Reservar</button>
       <div class="ota">
         <a class="btn ghost" id="goBk" href="#" target="_blank" rel="noopener">Booking.com</a>
         <a class="btn ghost" id="goEx" href="#" target="_blank" rel="noopener">Expedia</a>
       </div>
-      <p class="note">WhatsApp 8521 2626 · Respondemos con tarifas y disponibilidad</p>
+      <p class="note">Se confirma con el 50&nbsp;% de la reserva · o reservá en Booking o Expedia</p>
+      </div>
+      <div class="done" id="bDone" role="status" aria-live="polite" tabindex="-1">
+        <h3>Tu reserva, en 3 pasos</h3>
+        <p class="sum" id="bSum"></p>
+        <ol class="steps">
+          <li><b>Envianos la solicitud</b><span>Se abrió WhatsApp con tus datos. Te confirmamos disponibilidad y el total.</span><a class="btn wa" id="bWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a></li>
+          <li><b>Pagá el 50&nbsp;% para confirmar</b><span id="bDep"></span><dl class="pay" id="bPay"></dl></li>
+          <li><b>El saldo, al llegar</b><span id="bRest"></span></li>
+        </ol>
+        <button class="btn ghost" type="button" id="bEdit">Cambiar datos</button>
+      </div>
     </form>
   </div>
 </section>
@@ -246,18 +282,18 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 .tb h2{color:#fff}.tb p{color:#cfc6b6;max-width:52ch}
 .tb ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.tb li{font-size:13px;font-weight:500;border:1px solid #3d342a;border-radius:999px;padding:6px 14px;color:#e8dfcf}
 .tb .sign{width:100%;max-width:340px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:8px;box-shadow:0 20px 50px -20px #000}
-.tb .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.tb .tbb{background:#E0401C;color:#fff}
+.tb .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.tb .tbb{background:#C2361A;color:#fff}
 @media(max-width:860px){.tb{grid-template-columns:1fr}.tb .sign{display:none}}
 </style>
 <section id="toro"><div class="tb">
   <figure><img src="img/toro-bravo-entrada.jpg" alt="Entrada del Restaurante Toro Bravo iluminada de noche" loading="lazy"></figure>
   <div class="tx">
-    <span class="tag">Restaurante del hotel</span>
+    <span class="tag">Restaurante · Dentro del hotel</span>
     <h2>Toro Bravo</h2>
-    <p>Una propuesta gastronómica con identidad sancarleña. Su nombre rinde homenaje a la tradición ganadera de San Carlos, parte de la historia y la cultura de nuestra región.</p>
-    <p>Abierto para huéspedes y visitantes, y con servicio de catering para los eventos y actividades del hotel.</p>
-    <ul><li>Gastronomía</li><li>Catering para eventos</li><li>Grupos y celebraciones</li></ul>
-    <div class="acts"><a class="btn tbb" href="#" data-wa="toro">Consultar en Toro Bravo</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px #4a3f33" href="#" data-wa="catering">Catering para mi evento</a></div>
+    <p>La casa de la carne en San Carlos. Cortes a la brasa como el Rib Eye Premium Angus y el Gallón Sancarleño, costillas ahumadas y cocina con identidad ganadera sancarleña.</p>
+    <p>Dormís aquí y cenás a pasos de tu habitación. Abierto también para visitantes, con catering para eventos.</p>
+    <ul><li>Cortes a la brasa</li><li>Reservas en línea</li><li>Catering para eventos</li></ul>
+    <div class="acts"><a class="btn tbb" href="toro-bravo/" data-toro="">Conocé Toro Bravo</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px #4a3f33" href="toro-bravo/#reservar" data-toro="#reservar">Reservar mesa</a></div>
   </div>
 </div></section>
 
@@ -387,7 +423,21 @@ const CONFIG={
   whatsapp:'50685212626',
   // Reemplazar por el enlace exacto de la propiedad en Booking.com (Extranet → Ver propiedad)
   booking:'https://www.booking.com/searchresults.es.html?ss=Hotel+Mi+Linda+Tierra%2C+Quesada%2C+Costa+Rica',
-  expedia:'https://www.expedia.com/Quesada-Hotels-Hotel-Mi-Linda-Tierra.h42693861.Hotel-Information'
+  expedia:'https://www.expedia.com/Quesada-Hotels-Hotel-Mi-Linda-Tierra.h42693861.Hotel-Information',
+  toroBravo:'toro-bravo/',          // al tener dominio propio: 'https://…'
+  /* Reservas directas: se confirman con el 50 % de la reserva. Lo que quede vacío no se muestra. */
+  pago:{
+    adelanto:0.5,
+    sinpe:'',                       // PENDIENTE: número SINPE Móvil, p. ej. '8521 2626'
+    titular:'',                     // PENDIENTE: nombre del titular de la cuenta / SINPE
+    iban:'',                        // PENDIENTE: cuenta IBAN en colones (CR…)
+    enlaceTarjeta:'',               // PENDIENTE: link de pago con tarjeta (Tilopay, ONVO, PayPal…)
+    saldo:'El 50 % restante se paga al llegar al hotel.' // PENDIENTE: confirmar política
+  },
+  /* Tarifa por noche (₡) por habitación, para mostrar el total y el adelanto. Vacío = se confirma por WhatsApp. */
+  tarifas:{
+    // 'Standard Matrimonial':0, 'Deluxe Sencilla':0,
+  }
 };
 const ROOMS={
   standard:{label:'Standard',items:[
@@ -409,7 +459,7 @@ const EXP=[
   ['Jacuzzi','Relajación después de un día en San Carlos.','M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM8 9c0-1.5 1-1.5 1-3M12 9c0-1.5 1-1.5 1-3M16 9c0-1.5 1-1.5 1-3'],
   ['Gimnasio','Mantené tu rutina durante la estadía.','M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12'],
   ['Salón de eventos','Reuniones, capacitaciones y celebraciones.','M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 20h16'],
-  ['Restaurante Toro Bravo','Gastronomía y catering con identidad sancarleña.','M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8'],
+  ['Restaurante Toro Bravo','Cortes a la brasa a pasos de tu habitación.','M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8'],
   ['Amplio parqueo','Espacio cómodo y seguro para tu vehículo.','M5 20V4h7a5 5 0 0 1 0 10H5'],
   ['Agua y menos plástico','Dispensadores de agua potable y máquina de hielo.','M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z']
 ];
@@ -452,8 +502,30 @@ function msgReserva(){
     `• Huéspedes: ${s.p}`,`• Habitación: ${s.r||'Sin preferencia'}`, s.pet?'• Viajo con mi mascota':'','¡Gracias!'].filter(Boolean).join('\n');
 }
 ['in','out','pax','room','pet'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='in'){$('out').min=$('in').value;if(state().nights<=0){const d=parse($('in').value);d.setDate(d.getDate()+1);$('out').value=ymd(d)}}if(id==='pet'&&$('pet').checked&&!/Deluxe/.test($('room').value))$('room').value='Deluxe Sencilla';render()}));
-$('reservar').addEventListener('submit',e=>{e.preventDefault();render();if(!state().ok){$('in').focus();return}
-  const a=document.createElement('a');a.href=waLink(msgReserva());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+const crc=n=>'₡'+Math.round(n).toLocaleString('es-CR').replace(/\s|,/g,'.');
+function estimate(){const s=state(),t=CONFIG.tarifas[s.r];return t&&s.ok?t*s.nights:0}
+$('reservar').addEventListener('submit',e=>{e.preventDefault();render();
+  const s=state(),nm=$('gName').value.trim(),tel=$('gTel').value.replace(/\D/g,'');
+  $('gName').classList.toggle('bad',nm.length<3);$('gTel').classList.toggle('bad',tel.length<8);
+  if(!s.ok){$('sum').scrollIntoView({block:'center'});$('in').focus();return}
+  if(nm.length<3){$('sum').className='sum err';$('sum').textContent='Escribí tu nombre.';$('gName').focus();return}
+  if(tel.length<8){$('sum').className='sum err';$('sum').textContent='Escribí un teléfono de 8 dígitos.';$('gTel').focus();return}
+  const total=estimate(),P=CONFIG.pago,pct=Math.round(P.adelanto*100);
+  const msg=[msgReserva().replace(/\n¡Gracias!$/,''),`• Nombre: ${nm}`,`• Teléfono: ${$('gTel').value.trim()}`,
+    total?`• Total estimado: ${crc(total)} (adelanto ${pct} %: ${crc(total*P.adelanto)})`:'',
+    `Entiendo que la reserva se confirma con el pago del ${pct} %.`,'¡Gracias!'].filter(Boolean).join('\n');
+  const link=waLink(msg);
+  const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  $('bWa').href=link;
+  $('bSum').innerHTML=`<b>${esc(nm.split(' ')[0])}</b> · ${esc(nice(s.a))} → ${esc(nice(s.b))} · ${s.nights} ${s.nights===1?'noche':'noches'} · ${s.p} ${s.p===1?'persona':'personas'}${s.r?' · '+esc(s.r):''}`;
+  $('bDep').textContent=total?`Total estimado ${crc(total)}. Adelanto: ${crc(total*P.adelanto)}.`:`Cuando te confirmemos el total, pagás el ${pct} % por cualquiera de estos medios:`;
+  const rows=[P.sinpe&&['SINPE Móvil',esc(P.sinpe)],P.titular&&['A nombre de',esc(P.titular)],P.iban&&['Transferencia (IBAN)',esc(P.iban)],
+    P.enlaceTarjeta&&['Tarjeta',`<a href="${esc(P.enlaceTarjeta)}" target="_blank" rel="noopener">Pagar en línea</a>`]].filter(Boolean);
+  $('bPay').innerHTML=rows.length?rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''):'<div><dt>Medios de pago</dt><dd>Te los enviamos por WhatsApp</dd></div>';
+  $('bRest').textContent=P.saldo+' Envianos el comprobante por WhatsApp y listo.';
+  $('reservar').classList.add('sent');$('bDone').focus();
+});
+$('bEdit').onclick=()=>{$('reservar').classList.remove('sent');$('in').focus()};
 document.addEventListener('click',e=>{
   const w=e.target.closest('[data-wa]');if(!w)return;
   const k=w.dataset.wa;let t='Hola, Hotel Mi Linda Tierra. Quisiera información sobre el hotel.';
@@ -465,6 +537,7 @@ document.addEventListener('click',e=>{
   w.href=waLink(t);w.target='_blank';w.rel='noopener';
 });
 render();
+document.querySelectorAll('[data-toro]').forEach(a=>a.href=CONFIG.toroBravo+a.dataset.toro);
 
 /* --- menú lateral --- */
 const dr=$('drawer'),mo=$('mOpen');

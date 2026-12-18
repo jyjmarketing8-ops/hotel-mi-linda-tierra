@@ -1,0 +1,31 @@
+# Restaurante Toro Bravo — sitio web
+
+Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias ni build) de Toro Bravo, Ciudad Quesada, San Carlos. Marca independiente del Hotel Mi Linda Tierra (el restaurante está dentro del hotel). Listo para moverse a su propio repositorio y dominio.
+
+## Posicionamiento
+"La casa de la carne en San Carlos". Se demuestra con pruebas (cortes, proceso, reseñas reales), no con rankings ("el #1") que no podamos respaldar.
+
+## Marca
+- Verde monte `#0C1C17` (fondo), verde `#0F2A22` (bandas), crema `#F3ECDD` (texto), latón `#C9B67E` (precios y detalles).
+- Rojo Toro `#E0401C` para acentos; botones en `#C2361A` (contraste AA con texto blanco).
+- Tipografía: Playfair Display (titulares, nombres de platos, precios) + EB Garamond (texto). Igual que la carta impresa.
+- Voseo costarricense en la web ("Reservá tu mesa"). Las descripciones de la carta se copian tal cual del menú.
+
+## Datos editables (en el `<script>` al final)
+- `CONFIG.whatsapp` — `50689803030` (8980 3030), WhatsApp de reservas.
+- `CONFIG.horario`, `CONFIG.horas` — **Pendiente:** horario real y horas de reserva.
+- `CONFIG.reservasEndpoint` — opcional: URL que recibe la reserva en JSON (Supabase, Formspree, Google Apps Script). Vacío = la reserva se envía y confirma por WhatsApp.
+- `CONFIG.redes`, `CONFIG.mapa`, `CONFIG.hotel`.
+- `MENU` — la carta (fuente: Menú de Cartilla). `cut:1` la muestra en "Cortes del Toro"; `star:1` es el corte insignia.
+- `FOTOS` — foto por plato en `img/platos/`. `ia:true` muestra la etiqueta "Foto referencial".
+- `REVIEWS` — solo reseñas reales con permiso; vacío = la sección no se muestra.
+
+## Reglas
+- No inventar precios, horarios, reseñas ni datos.
+- 44 px mínimos en botones y campos; inputs a 16 px o más.
+- Imágenes JPG, máx. 1600 px de ancho, calidad ~80.
+
+## Pendientes
+- Logo de Toro Bravo en PNG/SVG (hoy se usa una marca tipográfica).
+- Fotos reales de platos (reemplazan a las referenciales).
+- Horario, redes sociales, enlace exacto de Google Maps y dominio.

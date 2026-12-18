@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toro Bravo · Restaurante de carnes en Ciudad Quesada, San Carlos</title>
+<meta name="description" content="Toro Bravo: cortes a la brasa, Rib Eye Premium Angus, costillas ahumadas y cocina con identidad sancarleña en Ciudad Quesada, San Carlos. Reservá tu mesa en línea.">
+<meta name="theme-color" content="#0C1C17">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Toro Bravo · La casa de la carne en San Carlos">
+<meta property="og:description" content="Cortes a la brasa y cocina con identidad sancarleña en Ciudad Quesada. Reservá tu mesa en línea.">
+<meta property="og:image" content="img/toro-bravo-entrada.jpg">
+<meta property="og:locale" content="es_CR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Toro Bravo",
+  "description":"Restaurante de carnes a la brasa con identidad sancarleña en Ciudad Quesada, San Carlos.",
+  "servesCuisine":["Steakhouse","Parrilla","Cocina costarricense"],
+  "image":"img/toro-bravo-entrada.jpg",
+  "telephone":"+506 8980 3030",
+  "acceptsReservations":"True",
+  "hasMenu":"#carta",
+  "priceRange":"₡3.950 – ₡18.500",
+  "currenciesAccepted":"CRC",
+  "address":{"@type":"PostalAddress","streetAddress":"Hotel Mi Linda Tierra","addressLocality":"Ciudad Quesada","addressRegion":"Alajuela","addressCountry":"CR"},
+  "containedInPlace":{"@type":"Hotel","name":"Hotel Mi Linda Tierra"}
+}
+</script>
+<style>
+/* IDEA: la página es la carta de Toro Bravo puesta a la brasa: el fuego abre, la carta manda, la reserva cierra.
+   COLOR: verde monte (de la carta impresa), crema de papel, latón para precios, rojo Toro solo para la acción.
+   TIPO: Playfair Display para nombres y titulares (como la carta), EB Garamond para todo lo demás.
+   LO MEMORABLE: "Cortes del Toro", grandes y con su precio en ₡, y la guía de términos. Todo lo demás, tranquilo. */
+:root{
+  --monte:#0C1C17;--verde:#0F2A22;--hoja:#173A2F;--crema:#F3ECDD;--mute:#B9B3A2;--laton:#C9B67E;
+  --toro:#E0401C;--toro-b:#C2361A;--toro-t:#F05A33;--wa:#1FA855;--line:#24443A;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--monte);color:var(--crema);font:19px/1.6 'EB Garamond',Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,58px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:700}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:56ch;margin-top:14px;font-size:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:4px;border:0;font:600 18px/1 'EB Garamond',serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.btn.go{background:var(--toro-b);color:#fff}.btn.go:hover{background:#a92e15}
+.btn.line{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1.5px var(--laton)}.btn.line:hover{background:rgba(201,182,126,.12)}
+.btn.wa{background:var(--wa);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--laton);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Encabezado ===== -->
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(12,28,23,.94);backdrop-filter:blur(10px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);max-width:none}
+.mark{text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.mark b{font:800 24px/1 'Playfair Display',serif;letter-spacing:.06em;white-space:nowrap}
+.mark small{font-size:11px;letter-spacing:.42em;margin-top:4px;color:var(--laton);padding-left:.42em}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;font-size:18px;padding:10px 14px}
+.nav a:hover{color:var(--laton)}
+.top .btn{min-height:46px;padding:0 18px}
+@media(max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:420px){.mark b{font-size:20px}.mark small{font-size:10px}.top .btn{padding:0 14px;font-size:17px}}
+</style>
+<header class="top" id="top"><div class="wrap">
+  <a class="mark" href="#inicio" aria-label="Toro Bravo, inicio"><b>TORO BRAVO</b><small>RESTAURANTE</small></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#cortes">Cortes</a><a href="#carta">La carta</a><a href="#ocasiones">Ocasiones</a><a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="btn go" href="#reservar">Reservá tu mesa</a>
+</div></header>
+
+<!-- ===== Héroe ===== -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:slow 18s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,28,23,.82) 0%,rgba(12,28,23,.45) 45%,transparent 75%),linear-gradient(180deg,rgba(12,28,23,.35) 0%,rgba(12,28,23,.2) 35%,rgba(12,28,23,.92) 78%,var(--monte) 100%)}
+@keyframes slow{from{transform:scale(1.08)}to{transform:none}}
+.hero .wrap{width:100%;padding:0 max(5vw,18px) clamp(48px,8vw,96px)}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;letter-spacing:-.02em;max-width:11ch}
+.hero p{font-size:clamp(20px,2vw,24px);max-width:44ch;margin-top:18px;color:#e6dfcf}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .where{display:block;margin-bottom:16px;color:var(--laton);font-style:italic;font-size:20px}
+</style>
+<section class="hero" id="inicio">
+  <img src="img/toro-bravo-entrada.jpg" alt="Entrada del Restaurante Toro Bravo iluminada de noche, con su rótulo del toro rojo" fetchpriority="high">
+  <div class="wrap">
+    <span class="where">Ciudad Quesada, San Carlos</span>
+    <h1>La casa de la carne en San Carlos</h1>
+    <p>Cortes a la brasa, cocina con carácter y el orgullo de la tierra ganadera más importante del país, servidos en tu mesa.</p>
+    <div class="acts"><a class="btn go" href="#reservar">Reservá tu mesa</a><a class="btn line" href="#carta">Ver la carta</a></div>
+  </div>
+</section>
+
+<!-- ===== Manifiesto ===== -->
+<style>
+.mani{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.mani blockquote{margin:0;font:italic 500 clamp(28px,3.6vw,44px)/1.2 'Playfair Display',serif}
+.mani .tx p+p{margin-top:16px}.mani .tx p{color:var(--mute)}
+.mani img{border-radius:6px;aspect-ratio:3/2;object-fit:cover;margin-top:28px}
+@media(max-width:860px){.mani{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap mani">
+  <blockquote>San Carlos se hizo a punta de ganado, trabajo y buena mesa. Toro Bravo nació para honrar eso.</blockquote>
+  <div class="tx">
+    <p>Abrimos en 2025 con una idea sencilla: que en Ciudad Quesada hubiera un lugar donde la carne fuera la protagonista. Nuestro nombre es un homenaje a la tradición ganadera sancarleña, a la gente que la sostiene y a las sobremesas que nunca terminan temprano.</p>
+    <p>Aquí el fuego manda: cortes sellados a la brasa, costillas laqueadas lentamente y una cocina que también sabe de mar y de huerta para quien viene acompañado.</p>
+    <img src="img/toro-bravo-rotulo.jpg" alt="Rótulo iluminado de Restaurante Toro Bravo con el toro rojo" loading="lazy" width="1800" height="1200">
+  </div>
+</div></section>
+
+<!-- ===== Cortes del Toro ===== -->
+<style>
+#cortes{background:var(--verde)}
+.ch{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.ch .lead{margin:0;max-width:44ch}
+.cuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.cut{position:relative;display:flex;flex-direction:column;background:var(--monte);border-radius:6px;overflow:hidden;grid-column:span 2}
+.cut.star{grid-column:span 4;grid-row:span 2}
+.cut:nth-child(n+4){grid-column:span 3}
+.cut .ph{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 90% at 30% 100%,rgba(224,64,28,.38),transparent 60%),linear-gradient(160deg,var(--hoja),var(--monte));display:grid;place-items:center}
+.cut.star .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.cut .ph.np{aspect-ratio:5/2}.cut.star .ph.np{min-height:200px}
+.cut .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cut .ph i{font:italic 500 clamp(26px,3vw,40px)/1.1 'Playfair Display',serif;color:rgba(243,236,221,.18);padding:24px;text-align:center}
+.cut .ai{position:absolute;left:12px;bottom:12px;font-size:13px;background:rgba(12,28,23,.8);padding:3px 10px;border-radius:3px;color:var(--mute)}
+.cut .bd{padding:18px 20px 22px;display:grid;gap:6px}
+.cut .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.cut h3{font-size:22px}.cut.star h3{font-size:clamp(26px,3vw,36px)}
+.cut .pr{font:700 21px/1 'Playfair Display',serif;color:var(--laton);white-space:nowrap}.cut.star .pr{font-size:clamp(24px,2.6vw,32px)}
+.cut .tag{font-style:italic;color:var(--toro-t);font-size:17px}
+.cut p{color:var(--mute);font-size:18px}
+@media(max-width:960px){.cuts{grid-template-columns:1fr 1fr}.cut,.cut.star,.cut:nth-child(n+4){grid-column:span 1;grid-row:auto}.cut.star{grid-column:1/-1}.cut.star .ph{min-height:260px}}
+@media(max-width:560px){.cuts{grid-template-columns:1fr}.cut.star h3{font-size:26px}.cut.star .ph,.cut.star .ph.np{min-height:0;aspect-ratio:5/2}}
+
+/* Guía de términos */
+.terms{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:center;border-top:1px solid var(--line);padding-top:clamp(32px,5vw,56px)}
+.terms h3{font-size:clamp(26px,3vw,34px)}.terms .lead{font-size:19px}
+.tg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tg li{text-align:center;font-size:17px;line-height:1.3}
+.tg .sl{display:block;aspect-ratio:1;border-radius:50%;margin:0 auto 12px;max-width:120px;box-shadow:inset 0 0 0 7px #4a2a17,inset 0 0 0 9px #2c180c}
+.tg b{display:block;font-family:'Playfair Display',serif;font-size:18px}.tg span{color:var(--mute)}
+@media(max-width:760px){.terms{grid-template-columns:1fr}.tg{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="cortes"><div class="wrap">
+  <div class="ch">
+    <h2>Cortes del Toro</h2>
+    <p class="lead">Lo que vinimos a hacer. Sellados a la brasa y servidos en el término que nos pidás.</p>
+  </div>
+  <div class="cuts" id="cuts"></div>
+
+  <div class="terms">
+    <div>
+      <h3>Decinos cómo lo querés</h3>
+      <p class="lead">Al pedir tu corte, elegí el término. Si tenés dudas, nuestro equipo te recomienda.</p>
+    </div>
+    <ul class="tg">
+      <li><i class="sl" style="background:radial-gradient(circle,#c0384a 0 42%,#a8434a 55%,#7a3a2a 72%,#4a2a17 80%)"></i><b>Rojo</b><span>Centro rojo y frío</span></li>
+      <li><i class="sl" style="background:radial-gradient(circle,#d76a72 0 34%,#c06a5a 52%,#8a4a33 70%,#4a2a17 80%)"></i><b>Término medio</b><span>Centro rosado y jugoso</span></li>
+      <li><i class="sl" style="background:radial-gradient(circle,#c99280 0 22%,#a7735a 46%,#7d5236 68%,#4a2a17 80%)"></i><b>Tres cuartos</b><span>Apenas rosado al centro</span></li>
+      <li><i class="sl" style="background:radial-gradient(circle,#8a6248 0 30%,#6e4a33 60%,#4a2a17 80%)"></i><b>Bien cocido</b><span>Cocido por completo</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ===== La carta ===== -->
+<style>
+.ctop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tabs{position:sticky;top:70px;z-index:5;background:var(--monte);margin:28px calc(-1*max(5vw,18px)) 0;padding:10px max(5vw,18px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:3px;background:transparent;color:var(--mute);font:500 18px 'EB Garamond',serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--crema);color:var(--monte)}
+.cat{padding-top:36px}
+.cat>h3{font-size:clamp(26px,3vw,34px);margin-bottom:4px}
+.cat>.sub{font:italic 600 20px 'Playfair Display',serif;color:var(--laton);margin:26px 0 4px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:16px 0;border-bottom:1px dotted #3b5a4f}
+.dish h4{margin:0;font:700 21px/1.25 'Playfair Display',serif}
+.dish h4 em{font:italic 500 16px 'Playfair Display',serif;color:var(--laton);margin-left:6px}
+.dish .pr{font:700 20px/1.25 'Playfair Display',serif;color:var(--laton);white-space:nowrap}
+.dish p{grid-column:1/-1;color:var(--mute);font-style:italic;font-size:18px;max-width:70ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.fine{margin-top:28px;color:var(--mute);font-size:16px;font-style:italic}
+</style>
+<section class="band" id="carta"><div class="wrap">
+  <div class="ctop">
+    <h2>La carta</h2>
+    <p class="lead" style="margin:0">Menú de cartilla. Precios en colones, incluyen el 10&nbsp;% de servicio y el IVA.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Categorías de la carta" id="tabs"></div>
+  <div id="menu"></div>
+  <p class="fine" id="aiNote" hidden>Las fotos de platos son referenciales mientras actualizamos la galería con fotos de nuestra cocina.</p>
+</div></section>
+
+<!-- ===== Ocasiones ===== -->
+<style>
+#ocasiones{background:var(--verde)}
+.occ{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.occ li{border-top:2px solid var(--toro);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.occ h3{font-size:clamp(24px,2.4vw,30px)}.occ p{color:var(--mute)}
+.occ a{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.occ{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ocasiones"><div class="wrap">
+  <h2>Para cada ocasión</h2>
+  <ul class="occ">
+    <li><h3>Cena en familia o en pareja</h3><p>Un buen corte, una copa y sin prisa. Reservá y te tenemos la mesa lista.</p><a class="btn line" href="#reservar" data-occ="Cena">Reservar mesa</a></li>
+    <li><h3>Celebraciones y grupos</h3><p>Cumpleaños, aniversarios, reencuentros y almuerzos de trabajo. Contanos cuántos son y lo organizamos.</p><a class="btn line" href="#reservar" data-occ="Celebración o grupo">Reservar para grupo</a></li>
+    <li><h3>Catering para eventos</h3><p>Llevamos la cocina de Toro Bravo a tu evento, también en Platanar Salón &amp; Eventos.</p><a class="btn line" href="#" data-wa="catering">Cotizar catering</a></li>
+  </ul>
+</div></section>
+
+<!-- ===== Reservar ===== -->
+<style>
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.res .info{position:sticky;top:110px}
+.res .info ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:var(--mute)}
+.res .info li b{color:var(--crema);font-weight:600}
+.form{background:var(--verde);border-radius:6px;padding:clamp(20px,3vw,36px);box-shadow:0 0 0 1px var(--line)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:17px;font-weight:500}
+.fld.full{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{font:16px/1.4 'EB Garamond',serif;font-size:18px;color:var(--crema);background:var(--monte);border:1.5px solid var(--line);border-radius:4px;min-height:50px;padding:10px 12px;width:100%}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input[aria-invalid=true],.fld select[aria-invalid=true]{border-color:var(--toro-t)}
+.fld small{color:var(--toro-t);font-size:15px;min-height:0}
+.pp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:4px;background:var(--monte);min-height:50px}
+.pp button{width:50px;min-height:48px;border:0;background:transparent;color:var(--crema);font-size:26px;cursor:pointer}
+.pp output{flex:1;text-align:center;font:700 20px 'Playfair Display',serif}
+.form .btn{width:100%;margin-top:22px}
+.form .note{font-size:16px;color:var(--mute);margin-top:12px;text-align:center}
+.done{display:none;text-align:left}
+.form.sent .fields{display:none}.form.sent .done{display:block}
+.done h3{font-size:30px;margin-bottom:10px}.done dl{margin:20px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}.done dt{color:var(--mute)}.done dd{margin:0}
+.done .btn+.btn{margin-top:10px}
+@media(max-width:860px){.res{grid-template-columns:1fr}.res .info{position:static}}
+@media(max-width:420px){.g2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="reservar"><div class="wrap res">
+  <div class="info">
+    <h2>Reservá tu mesa</h2>
+    <p class="lead">Completá el formulario y envialo a nuestro WhatsApp de reservas, 8980 3030. Ahí te confirmamos la mesa.</p>
+    <ul>
+      <li><b>Grupos grandes:</b> para más de 12 personas, te contactamos para organizar el espacio y el menú.</li>
+      <li><b>Huéspedes del hotel:</b> indicálo en notas y te guardamos mesa cerca.</li>
+      <li><b>¿Preferís escribir?</b> <a href="#" data-wa="info">WhatsApp 8980 3030</a></li>
+    </ul>
+  </div>
+  <form class="form" id="rform" novalidate>
+    <div class="fields">
+      <div class="g2">
+        <label class="fld full">Nombre completo<input id="rName" autocomplete="name" required><small id="eName"></small></label>
+        <label class="fld">Teléfono<input id="rTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required><small id="eTel"></small></label>
+        <div class="fld"><span id="lPax">Personas</span>
+          <div class="pp" role="group" aria-labelledby="lPax"><button type="button" id="pMinus" aria-label="Una persona menos">−</button><output id="rPax" aria-live="polite">2</output><button type="button" id="pPlus" aria-label="Una persona más">+</button></div></div>
+        <label class="fld">Fecha<input id="rDate" type="date" required><small id="eDate"></small></label>
+        <label class="fld">Hora<select id="rTime" required></select></label>
+        <label class="fld full">Ocasión<select id="rOcc"><option>Cena</option><option>Almuerzo</option><option>Cumpleaños</option><option>Aniversario</option><option>Almuerzo o cena de trabajo</option><option>Celebración o grupo</option><option>Otra</option></select></label>
+        <label class="fld full">Notas (opcional)<textarea id="rNote" placeholder="Alergias, silla para bebé, huésped del hotel…"></textarea></label>
+      </div>
+      <button class="btn go" type="submit" id="rSend">Confirmar por WhatsApp</button>
+      <p class="note" id="rNoteTxt">Se abre WhatsApp con tus datos listos. La mesa queda confirmada cuando te respondemos.</p>
+    </div>
+    <div class="done" role="status" aria-live="polite" tabindex="-1" id="rDone">
+      <h3>¡Casi listo!</h3>
+      <p id="rDoneTxt"></p>
+      <dl id="rSum"></dl>
+      <a class="btn wa" id="rWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn line" type="button" id="rEdit">Cambiar datos</button>
+    </div>
+  </form>
+</div></section>
+
+<!-- ===== Reseñas (se muestra solo cuando hay reseñas reales en REVIEWS) ===== -->
+<style>
+#resenas{display:none}#resenas.on{display:block}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:32px}
+.rv blockquote{margin:0;font:italic 500 22px/1.4 'Playfair Display',serif}.rv cite{display:block;margin-top:12px;font-style:normal;color:var(--mute);font-size:17px}
+</style>
+<section class="band" id="resenas"><div class="wrap"><h2>Lo que dicen en la mesa</h2><div class="rv" id="rv"></div></div></section>
+
+<!-- ===== Ubicación ===== -->
+<style>
+#ubicacion{background:var(--verde)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
+.loc dl{margin:24px 0 0;display:grid;gap:18px}.loc dt{font:600 italic 19px 'Playfair Display',serif;color:var(--laton)}.loc dd{margin:2px 0 0}
+.loc .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.loc img{border-radius:6px;width:100%;height:100%;min-height:280px;max-height:520px;object-fit:cover}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ubicacion"><div class="wrap loc">
+  <div>
+    <h2>Dónde estamos</h2>
+    <dl>
+      <div><dt>Dirección</dt><dd>Dentro del Hotel Mi Linda Tierra, Ciudad Quesada, San Carlos, Alajuela.</dd></div>
+      <div><dt>Horario</dt><dd id="hours"></dd></div>
+      <div><dt>Reservas</dt><dd>WhatsApp y teléfono <a href="tel:+50689803030">8980 3030</a></dd></div>
+      <div><dt>Parqueo</dt><dd>Amplio parqueo para clientes.</dd></div>
+    </dl>
+    <div class="acts"><a class="btn line" id="mapBtn" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn go" href="#reservar">Reservá tu mesa</a></div>
+  </div>
+  <img src="img/toro-bravo-entrada.jpg" alt="Fachada de Toro Bravo de noche" loading="lazy" width="1800" height="1200">
+</div></section>
+
+<!-- ===== Pie ===== -->
+<style>
+.foot{padding:48px max(5vw,18px) 110px;border-top:1px solid var(--line);color:var(--mute);font-size:17px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}.foot a{text-decoration:none}.foot a:hover{color:var(--crema)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+</style>
+<footer class="foot"><div class="wrap">
+  <a class="mark" href="#inicio" aria-label="Toro Bravo, volver al inicio"><b>TORO BRAVO</b><small>RESTAURANTE</small></a>
+  <nav aria-label="Redes y enlaces" id="social"></nav>
+  <p>Ciudad Quesada, San Carlos · Dentro del <a href="../index.html" id="hotelLink" style="text-decoration:underline">Hotel Mi Linda Tierra</a></p>
+</div></footer>
+<a class="fab" href="#" data-wa="reserva" aria-label="Escribir a Toro Bravo por WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<script>
+{
+/* ===== CONFIG: editar aquí ===== */
+const CONFIG={
+  whatsapp:'50689803030',            // WhatsApp de reservas de Toro Bravo (8980 3030)
+  mapa:'https://www.google.com/maps/search/?api=1&query=Restaurante+Toro+Bravo+Hotel+Mi+Linda+Tierra+Ciudad+Quesada',
+  hotel:'../index.html',             // al mover a su propio dominio: URL del sitio del hotel
+  horario:'',                        // PENDIENTE: p. ej. 'Martes a domingo, 12:00 m. a 10:00 p. m.'
+  horas:['12:00','12:30','13:00','13:30','14:00','18:00','18:30','19:00','19:30','20:00','20:30'], // PENDIENTE: ajustar al horario real
+  reservasEndpoint:'',               // Opcional: URL que recibe la reserva (Supabase, Formspree, Google Apps Script). Vacío = se confirma por WhatsApp.
+  redes:{instagram:'',facebook:'',tiktok:''} // PENDIENTE
+};
+
+/* Carta (fuente: Menú de Cartilla Toro Bravo). foto: archivo en img/platos/ ; ia:true = foto referencial */
+const MENU=[
+  {id:'bocados',t:'Bocados de raza',items:[
+    {n:'Anzuelo Bravo',p:6050,d:'Trocitos de pescado róbalo, marinado cítrico, una explosión de sabor.'},
+    {n:'Capricho Rojo Toro Bravo',p:5950,d:'Atún fresco con aguacate, aderezado con soya, salsa teriyaki, cebollino y semillas de ajonjolí, creando un equilibrio perfecto entre frescura y dulzura.'},
+    {n:'Tapas Bravas de Salmón',p:4950,d:'Servido sobre una base aterciopelada de queso crema a las finas hierbas, con nuestro pan rústico artesanal.'},
+    {n:'Oro Bravo de la Huerta',p:4350,d:'Crema de ayote, suave y reconfortante, preparada a base de ayote natural. Puede pedirla ahumada.'},
+    {n:'Mar y Bravura',p:5500,d:'Crema con sabor intenso a mar. Selección de mariscos frescos listos para degustar y disfrutar.'},
+    {n:'Bocados Bravos de Yuca y Res',p:4950,d:'Croquetas rellenas de carne molida premium sobre un espejo de salsa pomodoro.'}]},
+  {id:'brasa',t:'La brasa brava',groups:[
+    {s:'Cortes del Toro',items:[
+      {n:'Gallón Sancarleño',x:'Lomo USA',p:10900,d:'Sabrosas papas con ensalada verde y chimichurri.',cut:1},
+      {n:'Rib Eye Premium Angus',p:18500,d:'',cut:1,star:1},
+      {n:'Toro Bravo Black',p:9500,d:'Hamburguesa artesanal 100 % carne de auténtica raza Black Angus, acompañada de tocineta, lechuga, queso cheddar fundido y cebolla caramelizada.',cut:1}]},
+    {s:'Del cerdo a la parrilla',items:[
+      {n:'Las Ahumadas del Toro',p:9500,d:'Selecto corte de costillas de cerdo, selladas a la parrilla y laqueadas con una reducción de salsa BBQ ahumada.',cut:1},
+      {n:'Medallones La Embestida',p:9950,d:'Delicados medallones de cerdo, cocidos al fuego vivo en el grill para mantener toda su jugosidad, con una reducción especial en salsa agridulce.',cut:1}]}]},
+  {id:'pollo',t:'El pollo al fuego bravo',items:[
+    {n:'Secreto del Toro',p:9500,d:'El orgullo del rancho: pechuga de pollo rellena de tocineta ahumada, plátano maduro y queso fundido.'},
+    {n:'Gran Milanesa de la Estancia',p:8950,d:'Nuestra espectacular milanesa de pollo crujiente, una explosión de sabor reconfortante.'}]},
+  {id:'corrientes',t:'Corrientes bravas',items:[
+    {n:'Salmón de Pura Raza',p:12300,d:'Majestuoso filete de salmón fresco, servido sobre una cama rústica de aguacate. Un plato saludable y cargado del carácter bravo de nuestra cocina.'},
+    {n:'Esencia de Salmón y Eneldo',p:10500,d:'Salmón fresco y pasta al dente envueltos en una sedosa salsa Aurora. Una receta clásica mediterránea que destaca por su frescura.'},
+    {n:'La Cosecha Verde del Toro',p:11500,d:'Ravioles de pasta suave rellenos de espinaca y una mezcla cremosa de quesos. Elegí tu salsa: Alfredo cremosa, pomodoro artesanal o ligero pesto de albahaca.'}]},
+  {id:'dulce',t:'Dulce faena',note:'Pregunte a nuestro equipo por los postres de temporada y descubra la recomendación perfecta para cerrar su experiencia.',items:[]},
+  {id:'bebidas',t:'Bebidas',cols:1,groups:[
+    {s:'Cócteles Pura Raza',items:[
+      {n:'Aperol Spritz',p:4500},{n:'Sangría',x:'tinta, blanca o rosada',p:4500},{n:'Pinky Promise',x:'mojito de fresa',p:4200},
+      {n:'Bob Marley',p:6500,d:'Margarita de infusión de jamaica con tequila premium.'},
+      {n:'Margarita Tequila Clásica',p:3950},{n:'Margarita Premium',p:6500,d:'Sabores: Berry Spicy (mora y jalapeño) o clásica.'},
+      {n:'Gin Tonic Ginebra Clásica',p:4500},{n:'Gin Tonic Premium',p:6850,d:'Sabores: cítrico, de frutos rojos o tradicional.'}]},
+    {s:'Refrescos',items:[{n:'Fresco natural',p:1800},{n:'Tropicales y tés fríos',p:1900},{n:'Limonadas',p:2200},{n:'Batidos',p:2200}]},
+    {s:'Gaseosas y cervezas',items:[{n:'Gaseosa en botella',p:1900},{n:'Gaseosa 600 ml',p:2200},{n:'Cerveza nacional',p:2000},{n:'Cerveza premium',p:2500},{n:'Cerveza importada',p:3500}]}]}
+];
+/* Fotos de platos: agregá el archivo en img/platos/ y su nombre aquí. ia:true muestra "Foto referencial". */
+const FOTOS={
+  // 'Rib Eye Premium Angus':{f:'rib-eye.jpg',ia:true},
+};
+/* Reseñas reales (con permiso del cliente). Mientras esté vacío, la sección no se muestra. */
+const REVIEWS=[
+  // {t:'Texto de la reseña', a:'Nombre o iniciales', s:'Google, diciembre 2026'},
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=n=>'₡'+n.toLocaleString('es-CR').replace(/\s|,/g,'.');
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const all=MENU.flatMap(c=>c.items?c.items:[]).concat(MENU.flatMap(c=>(c.groups||[]).flatMap(g=>g.items)));
+
+/* --- Cortes del Toro --- */
+const cuts=all.filter(i=>i.cut).sort((a,b)=>(b.star||0)-(a.star||0));
+$('cuts').innerHTML=cuts.map(i=>{
+  const f=FOTOS[i.n];
+  return `<article class="cut${i.star?' star':''}">
+    <div class="ph${f?'':' np'}">${f?`<img src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy">${f.ia?'<span class="ai">Foto referencial</span>':''}`:`<i aria-hidden="true">${esc(i.n)}</i>`}</div>
+    <div class="bd"><div class="row"><h3>${esc(i.n)}</h3><span class="pr">${col(i.p)}</span></div>
+    ${i.x?`<span class="tag">${esc(i.x)}</span>`:''}${i.star?'<span class="tag">El corte insignia de la casa</span>':''}
+    ${i.d?`<p>${esc(i.d)}</p>`:''}</div></article>`}).join('');
+
+if(Object.values(FOTOS).some(f=>f.ia))$('aiNote').hidden=false;
+
+/* --- Carta con pestañas --- */
+const dish=i=>`<div class="dish"><h4>${esc(i.n)}${i.x?`<em>${esc(i.x)}</em>`:''}</h4><span class="pr">${col(i.p)}</span>${i.d?`<p>${esc(i.d)}</p>`:''}</div>`;
+$('tabs').innerHTML=MENU.map((c,k)=>`<button role="tab" id="t-${c.id}" aria-controls="m-${c.id}" aria-selected="${k===0}" tabindex="${k===0?0:-1}">${esc(c.t)}</button>`).join('');
+$('menu').innerHTML=MENU.map((c,k)=>{
+  let body=c.note?`<p class="lead">${esc(c.note)}</p>`:'';
+  if(c.items&&c.items.length)body+=`<div class="cols">${c.items.map(dish).join('')}</div>`;
+  if(c.groups)body+=(c.cols?`<div class="cols">`:'')+c.groups.map(g=>`<div><p class="sub">${esc(g.s)}</p>${g.items.map(dish).join('')}</div>`).join('')+(c.cols?'</div>':'');
+  return `<div class="cat" role="tabpanel" id="m-${c.id}" aria-labelledby="t-${c.id}" ${k?'hidden':''}><h3>${esc(c.t)}</h3>${body}</div>`}).join('');
+const tabs=[...$('tabs').children];
+function pick(b,focus){tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});if(focus)b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'})}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b)});
+$('tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
+  if(e.key==='ArrowRight'){e.preventDefault();pick(tabs[(i+1)%tabs.length],1)}if(e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i-1+tabs.length)%tabs.length],1)}});
+
+/* --- Reservas --- */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CR',{weekday:'long',day:'numeric',month:'long'})};
+const h12=t=>{let [h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${pm?'p. m.':'a. m.'}`};
+const today=new Date();today.setHours(0,0,0,0);
+$('rDate').min=ymd(today);$('rDate').value=ymd(today);
+$('rTime').innerHTML=CONFIG.horas.map(t=>`<option value="${t}"${t==='19:00'?' selected':''}>${h12(t)}</option>`).join('');
+let pax=2;const setPax=n=>{pax=Math.max(1,Math.min(40,n));$('rPax').textContent=pax};
+$('pMinus').onclick=()=>setPax(pax-1);$('pPlus').onclick=()=>setPax(pax+1);
+document.querySelectorAll('[data-occ]').forEach(a=>a.addEventListener('click',()=>{$('rOcc').value=a.dataset.occ;if(a.dataset.occ!=='Cena')setPax(Math.max(pax,8))}));
+function err(inp,box,msg){inp.setAttribute('aria-invalid',!!msg);$(box).textContent=msg||'';return !msg}
+function check(){
+  const n=$('rName').value.trim(),t=$('rTel').value.replace(/\D/g,''),d=$('rDate').value;
+  const ok=[err($('rName'),'eName',n.length<3?'Escribí tu nombre.':''),
+    err($('rTel'),'eTel',t.length<8?'Escribí un teléfono de 8 dígitos.':''),
+    err($('rDate'),'eDate',!d||d<ymd(today)?'Elegí una fecha de hoy en adelante.':'')];
+  return ok.every(Boolean);
+}
+function data(){return{nombre:$('rName').value.trim(),telefono:$('rTel').value.trim(),personas:pax,fecha:$('rDate').value,hora:$('rTime').value,ocasion:$('rOcc').value,notas:$('rNote').value.trim()}}
+function msg(r){return ['Hola, Toro Bravo. Quisiera reservar una mesa:',`• Nombre: ${r.nombre}`,`• Teléfono: ${r.telefono}`,`• Personas: ${r.personas}`,
+  `• Fecha: ${nice(r.fecha)}`,`• Hora: ${h12(r.hora)}`,`• Ocasión: ${r.ocasion}`,r.notas?`• Notas: ${r.notas}`:'','¡Gracias!'].filter(Boolean).join('\n')}
+$('rform').addEventListener('submit',async e=>{
+  e.preventDefault();if(!check()){$('rform').querySelector('[aria-invalid=true]').focus();return}
+  const r=data();let saved=false;const link=waLink(msg(r));
+  if(!CONFIG.reservasEndpoint){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  else{
+    $('rSend').disabled=true;$('rSend').textContent='Enviando…';
+    try{const res=await fetch(CONFIG.reservasEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});saved=res.ok}catch(_){saved=false}
+    $('rSend').disabled=false;$('rSend').textContent='Confirmar por WhatsApp';
+  }
+  $('rSum').innerHTML=[['Nombre',r.nombre],['Personas',r.personas],['Fecha',nice(r.fecha)],['Hora',h12(r.hora)],['Ocasión',r.ocasion]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('rDoneTxt').textContent=saved?`¡Gracias, ${r.nombre.split(' ')[0]}! Recibimos tu solicitud. Te confirmamos al ${r.telefono} en breve.`
+    :'Abrimos WhatsApp con tu solicitud. Enviá el mensaje al 8980 3030 y te confirmamos la mesa ahí mismo.';
+  $('rWa').textContent=saved?'Escribirnos por WhatsApp':'Abrir WhatsApp de nuevo';
+  $('rWa').href=link;
+  $('rform').classList.add('sent');$('rDone').focus();
+});
+$('rEdit').onclick=()=>{$('rform').classList.remove('sent');$('rName').focus()};
+
+/* --- WhatsApp, horario, redes, reseñas --- */
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wa]');if(!w)return;
+  const k=w.dataset.wa;let t='Hola, Toro Bravo. Quisiera información.';
+  if(k==='reserva')t='Hola, Toro Bravo. Quisiera reservar una mesa para ___ personas el día ___ a las ___.';
+  if(k==='catering')t='Hola, Toro Bravo. Quisiera cotizar catering para un evento (fecha, cantidad de personas y lugar).';
+  w.href=waLink(t);w.target='_blank';w.rel='noopener'});
+$('hours').textContent=CONFIG.horario||'Consultá el horario por WhatsApp al 8980 3030.';
+$('mapBtn').href=CONFIG.mapa;$('hotelLink').href=CONFIG.hotel;
+$('social').innerHTML=Object.entries(CONFIG.redes).filter(([,u])=>u).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${k[0].toUpperCase()+k.slice(1)}</a>`).join('')+'<a href="#carta">La carta</a><a href="#reservar">Reservas</a>';
+if(REVIEWS.length){$('resenas').classList.add('on');$('rv').innerHTML=REVIEWS.map(r=>`<blockquote>“${esc(r.t)}”<cite>${esc(r.a)} · ${esc(r.s)}</cite></blockquote>`).join('')}
+
+/* --- encabezado sólido al bajar --- */
+const top=$('top');const onS=()=>top.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>

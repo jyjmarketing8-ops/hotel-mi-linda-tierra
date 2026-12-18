@@ -13,7 +13,7 @@ Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias 
 - Tipografía: Poppins (Google Fonts).
 - Logos: `img/logo_color.png` para fondos claros, `img/logo_white.png` para fondos oscuros. Nunca deformar, recolorear ni recortar el logo.
 - Tono: cálido, cercano y profesional. Hospitalidad sancarleña, sin exagerar.
-- Toro Bravo usa su propio rojo `#E0401C` sobre fondo oscuro. Platanar Salón & Eventos usa negro y dorado.
+- Toro Bravo es marca propia (ver `toro-bravo/CLAUDE.md`): rojo `#E0401C` y verde monte. Platanar Salón & Eventos usa negro y dorado.
 
 ## Estructura de la página (en orden)
 Menú lateral (botón ☰ arriba a la izquierda) · Encabezado · Héroe con formulario de reserva · Cifras · Quiénes somos (`#nosotros`) · Dos edificios · Habitaciones (`#habitaciones`, pestañas Standard/Deluxe/Familiares) · Experiencias (`#experiencias`) · Restaurante Toro Bravo (`#toro`) · Platanar Salón & Eventos (`#platanar`) · Pet Friendly (`#pet`) · Galería (`#galeria`) · Contacto (`#contacto`) · Ubicación (`#ubicacion`) · Pie · Botón flotante de WhatsApp.
@@ -23,7 +23,12 @@ Todo lo configurable está en el `<script>` al final de `index.html`:
 - `CONFIG.whatsapp` — `50685212626` (8521 2626).
 - `CONFIG.booking` — hoy es una búsqueda por nombre. **Pendiente:** reemplazar por el enlace exacto de la propiedad en Booking.com.
 - `CONFIG.expedia` — propiedad `h42693861`.
+- `CONFIG.toroBravo` — enlace al sitio del restaurante (hoy `toro-bravo/`).
+- `CONFIG.pago` — las reservas directas se confirman con el **50 % de la reserva**. **Pendiente:** número SINPE Móvil, titular, IBAN, enlace de pago con tarjeta y política del saldo.
+- `CONFIG.tarifas` — tarifa por noche por habitación (opcional). Si se llena, el formulario muestra el total y el adelanto del 50 %.
 - `ROOMS`, `AM_A`, `AM_B`, `EXP`, `KIT`, `GAL` — habitaciones, amenidades, experiencias, Kit Patitas Felices y galería.
+
+El formulario del héroe pide fechas, huéspedes, habitación, nombre y teléfono. Al enviarlo abre WhatsApp con la solicitud y muestra en la misma página los 3 pasos: solicitud, pago del 50 % y saldo.
 
 Los botones con `data-wa="..."` abren WhatsApp con un mensaje ya escrito; los textos están en el manejador de clics de `data-wa`.
 
