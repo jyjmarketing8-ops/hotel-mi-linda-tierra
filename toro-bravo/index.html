@@ -445,8 +445,8 @@ const FOTOS={
 /* Galería "Desde nuestra cocina": fotos reales en img/galeria/. f = archivo, t = pie de foto, a = descripción para lectores de pantalla.
    Si se sabe el plato exacto, conviene además ponerlo en FOTOS para que salga junto a su precio en la carta. */
 const GALERIA=[
-  {f:'entradas-1.jpg',t:'Entradas recién emplatadas',a:'Hileras de platos blancos con una entrada crujiente rellena de queso crema a las hierbas, rodaja de tomate, lechuga crespa y reducción balsámica'},
-  {f:'entradas-2.jpg',t:'Entradas listas para servir',a:'Muchos platos de la misma entrada en fila, con queso crema, tomate y lechuga crespa, vistos de cerca'},
+  {f:'entradas-evento-1.jpg',t:'Entradas que servimos en un evento',a:'Plato de entrada con canasta crujiente rellena de queso crema a las hierbas, tomate, lechuga crespa y reducción balsámica, con más platos iguales detrás'},
+  {f:'entradas-evento-2.jpg',t:'Entradas de evento, listas para servir',a:'Hileras de platos con la misma entrada: canasta crujiente, queso crema, rodaja de tomate y lechuga crespa'},
 ];
 /* Reseñas reales (con permiso del cliente). Mientras esté vacío, la sección no se muestra. */
 const REVIEWS=[
@@ -539,7 +539,7 @@ if(REVIEWS.length){$('resenas').classList.add('on');$('rv').innerHTML=REVIEWS.ma
 if(GALERIA.length){
   $('cocina').hidden=false;
   if(CONFIG.redes.instagram)$('igBtn').href=CONFIG.redes.instagram;else $('igBtn').remove();
-  $('gal').innerHTML=GALERIA.map((g,i)=>`<li><figure style="margin:0"><button type="button" data-i="${i}" aria-label="Ver en grande: ${esc(g.t)}"><img src="img/galeria/${esc(g.f)}" alt="${esc(g.a||g.t)}" loading="lazy" width="1000" height="1500"></button><figcaption>${esc(g.t)}</figcaption></figure></li>`).join('');
+  $('gal').innerHTML=GALERIA.map((g,i)=>`<li><figure style="margin:0"><button type="button" data-i="${i}" aria-label="Ver en grande: ${esc(g.t)}"><img src="img/galeria/${esc(g.f)}" alt="${esc(g.a||g.t)}" loading="lazy" width="1000" height="1250"></button><figcaption>${esc(g.t)}</figcaption></figure></li>`).join('');
   const lb=$('lb');let cur=0,opener=null;
   const show=i=>{cur=(i+GALERIA.length)%GALERIA.length;const g=GALERIA[cur];$('lbI').src='img/galeria/'+g.f;$('lbI').alt=g.a||g.t;$('lbT').textContent=g.t;$('lbN').textContent=`${cur+1} / ${GALERIA.length}`};
   const many=GALERIA.length>1;$('lbP').hidden=$('lbS').hidden=!many;
