@@ -41,6 +41,20 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 .wa{background:var(--wa);color:#fff}.ol{background:var(--olive);color:#fff}.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* MOVIMIENTO: entradas suaves con desenfoque de movimiento. Solo con JS (html.mo) y sin "reducir movimiento". */
+:root{--ease:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.33,1,.68,1)}
+@media (prefers-reduced-motion:no-preference){
+  .mo [data-rv]{opacity:0;transform:translate3d(0,30px,0);filter:blur(10px)}
+  .mo [data-rv=x]{transform:translate3d(-56px,0,0) skewX(-5deg)}
+  .mo [data-rv=img]{transform:scale(1.05);filter:blur(14px)}
+  .mo [data-rv].in{opacity:1;transform:none;filter:blur(0);transition:opacity 1s var(--soft),transform 1.2s var(--ease),filter 1.1s var(--soft);transition-delay:var(--d,0ms)}
+  .mo .hero>img{filter:blur(16px);transform:scale(1.1)}
+  .mo.ready .hero>img{filter:none;transform:none;transition:filter 2s var(--soft),transform 2.6s var(--soft)}
+  .mo .hero .wrap>div,.mo .hero .book{opacity:0;transform:translate3d(-48px,0,0) skewX(-4deg);filter:blur(12px)}
+  .mo .hero .book{transform:translate3d(0,40px,0)}
+  .mo.ready .hero .wrap>div,.mo.ready .hero .book{opacity:1;transform:none;filter:blur(0);transition:opacity 1s var(--soft),transform 1.3s var(--ease),filter 1.1s var(--soft)}
+  .mo.ready .hero .book{transition-delay:.35s}
+}
 </style>
 </head>
 <body>
@@ -576,7 +590,23 @@ const show=i=>{li=(i+GAL.length)%GAL.length;$('lbImg').src=`img/${GAL[li][0]}.jp
 $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
 $('lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+
+/* --- movimiento: entradas con desenfoque de movimiento --- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const root=document.documentElement;
+  const mark=(sel,kind,step=100)=>document.querySelectorAll(sel).forEach(el=>{
+    if(el.closest('.hero')||!el.getClientRects().length)return;
+    el.dataset.rv=kind||'';const sib=[...el.parentNode.children].filter(c=>c.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5)*step+'ms')});
+  mark('.band h2','x');mark('.band .lead');mark('.facts .wrap>div');mark('.tl li',null,90);mark('#rooms');mark('.tile',null,70);
+  mark('.tb figure','img');mark('.tb .tx>*',null,80);mark('#gal');mark('.ct a');mark('.loc>*');
+  root.classList.add('mo');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.1});
+  document.querySelectorAll('[data-rv]').forEach(el=>io.observe(el));
+  Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,1200))]).then(()=>{
+    void document.body.offsetWidth;requestAnimationFrame(()=>root.classList.add('ready'))});
+}
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
