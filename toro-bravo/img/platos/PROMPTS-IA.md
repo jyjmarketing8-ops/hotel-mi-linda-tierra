@@ -1,6 +1,39 @@
 # Prompts para las fotos de platos de Toro Bravo
 
-Sirven en **Adobe Firefly** o en **ChatGPT**: copiá el prompt del plato y pegá al final el estilo base.
+## Opción rápida: ChatGPT Plus (un solo mensaje)
+ChatGPT Plus ya incluye generación de imágenes, sin costo extra (la API de OpenAI se cobra aparte y no viene con Plus).
+
+1. Abrí un chat nuevo en ChatGPT y pegá el bloque de abajo completo.
+2. ChatGPT genera la foto 1. Escribí **"siguiente"** para cada una de las demás (17 en total).
+3. Descargá las 17 y subilas juntas en el chat de Claude Code, en el orden de la lista.
+   Claude las nombra, las ajusta al tamaño correcto, las pone junto a cada plato con el aviso de "foto referencial" y sube los cambios.
+
+```
+Necesito 17 fotos para la carta web de un restaurante de carnes (steakhouse). Generá UNA imagen por mensaje, en formato horizontal 3:2, en este orden. Cuando te escriba "siguiente", generá la que sigue.
+
+Estilo para TODAS: fotografía gastronómica profesional y realista, estilo steakhouse oscuro y elegante, mesa de madera oscura, fondo verde muy oscuro casi negro, luz cálida lateral y suave, poca profundidad de campo, muy apetitosa. Sin texto, sin logos, sin personas ni manos.
+
+1. Rib Eye: corte grueso de rib eye Angus a la parrilla, tajado sobre tabla de madera oscura, centro rosado y jugoso (término medio), marcas de parrilla, sal gruesa y una ramita de romero.
+2. Gallón Sancarleño: lomo de res (New York) a la parrilla, tajado, con papas doradas, ensalada verde fresca y un platito de chimichurri.
+3. Toro Bravo Black: hamburguesa gourmet de res Black Angus en pan brioche tostado, con tocineta crujiente, lechuga, queso cheddar derretido y cebolla caramelizada.
+4. Las Ahumadas del Toro: costillas de cerdo selladas a la parrilla y laqueadas con salsa BBQ ahumada brillante, sobre tabla de madera.
+5. Medallones La Embestida: medallones de cerdo a la parrilla, jugosos, con una reducción de salsa agridulce, emplatados con elegancia.
+6. Anzuelo Bravo: ceviche costarricense de róbalo, cubitos de pescado blanco en marinado cítrico con cebolla morada y culantro, en bowl de cerámica oscura con limones.
+7. Capricho Rojo: cubos de atún fresco con aguacate, salsa de soya y teriyaki, cebollino y ajonjolí, en bowl de piedra oscura.
+8. Tapas Bravas de Salmón: tostadas de pan rústico artesanal con queso crema a las finas hierbas y salmón ahumado, sobre tabla de pizarra.
+9. Oro Bravo de la Huerta: crema de ayote naranja y aterciopelada en bowl rústico, con un hilo de crema y un leve humo.
+10. Mar y Bravura: crema de mariscos con camarones, mejillones y calamar en bowl rústico oscuro, perejil y un poco de vapor.
+11. Bocados Bravos de Yuca y Res: croquetas de yuca doradas rellenas de carne molida, una abierta, sobre un espejo de salsa pomodoro.
+12. Secreto del Toro: pechuga de pollo rellena de tocineta ahumada, plátano maduro y queso derretido, tajada para mostrar el relleno.
+13. Gran Milanesa de la Estancia: milanesa de pollo grande, empanizada, crujiente y dorada, con gajos de limón.
+14. Salmón de Pura Raza: filete de salmón fresco sellado, con costra dorada, sobre una cama rústica de aguacate.
+15. Esencia de Salmón y Eneldo: pasta al dente con trozos de salmón en salsa aurora rosada y sedosa, con eneldo fresco.
+16. La Cosecha Verde del Toro: ravioles rellenos de espinaca y quesos con pesto de albahaca y lascas de parmesano.
+17. Bebidas: cuatro cócteles sobre una barra oscura: Aperol Spritz, margarita de jamaica con borde de sal, mojito de fresa y gin tonic con cáscara de cítrico.
+```
+
+## Opción plato por plato (Firefly o ChatGPT)
+Copiá el prompt del plato y pegá al final el estilo base.
 
 ## Cómo hacerlo
 1. Abrí Firefly (generar imagen a partir de texto) o ChatGPT.
