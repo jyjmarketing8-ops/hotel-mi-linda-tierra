@@ -28,4 +28,4 @@ Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias 
 ## Pendientes
 - Logo de Toro Bravo en PNG/SVG (hoy se usa una marca tipográfica).
 - Fotos reales de platos (reemplazan a las referenciales).
-- Horario, redes sociales, enlace exacto de Google Maps y dominio.
+- Horario, TikTok (si hay), enlace exacto de Google Maps y dominio.
