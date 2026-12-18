@@ -8,7 +8,7 @@ Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias 
 ## Marca
 - Verde monte `#0C1C17` (fondo), verde `#0F2A22` (bandas), crema `#F3ECDD` (texto), latón `#C9B67E` (precios y detalles).
 - Rojo Toro `#E0401C` para acentos; botones en `#C2361A` (contraste AA con texto blanco).
-- Tipografía: Playfair Display (titulares, nombres de platos, precios) + EB Garamond (texto). Igual que la carta impresa.
+- Tipografía: Playfair Display solo en titulares grandes + DM Sans (sin serifa) para la carta, precios y texto, por legibilidad.
 - Voseo costarricense en la web ("Reservá tu mesa"). Las descripciones de la carta se copian tal cual del menú.
 
 ## Datos editables (en el `<script>` al final)
