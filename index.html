@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Mi Linda Tierra</title>
+<meta name="description" content="Hotel en Ciudad Quesada, San Carlos. Habitaciones Standard, Deluxe y Familiares, piscinas, jacuzzi, gimnasio, salón de eventos y Pet Friendly.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, tranquila, cercana — hospitalidad sancarleña sin folclor.
+   IDEA: la página se comporta como la recepción del hotel: te recibe, te orienta y te deja reservar en un paso.
+   PICTURE: foto real del Edificio Deluxe a pantalla completa, con la tarjeta de reserva apoyada encima.
+   COLOUR and TYPE: verde oliva dominante, salvia de apoyo, terracota como acento; Poppins.
+   LAYOUT: héroe + reserva, dos edificios, habitaciones por pestañas, experiencias, Pet Friendly, galería, ubicación, pie. */
+:root{color-scheme:light dark;--olive:#506838;--olive-d:#3c4f2a;--sage:#B8C070;--terra:#B5651D;--wa:#1FA855;
+--bg:light-dark(#F6F1E6,#12170e);--card:light-dark(#ffffff,#1b2216);--ink:light-dark(#2B3320,#EEF0E4);--mute:light-dark(#6b7063,#a9ae9f);--line:light-dark(#e3dccb,#2c3524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.015em}h2{font-size:clamp(30px,4vw,44px);font-weight:600}h3{font-size:20px;font-weight:600}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 15px/1 'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.wa{background:var(--wa);color:#fff}.ol{background:var(--olive);color:#fff}.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.top .logo{height:56px;width:auto}
+:root[data-theme=dark] .top .logo{content:url(img/logo_white.png)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top .logo{content:url(img/logo_white.png)}}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}.nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:999px}.nav a:hover{background:var(--line)}
+@media(max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+.mbtn{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:grid;place-content:center;gap:5px;cursor:pointer;flex:none}
+.mbtn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(12,16,8,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:90;width:min(88vw,380px);background:var(--card);color:var(--ink);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:20px 0 60px -20px rgba(0,0,0,.4)}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}body.open{overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}.dh img{height:52px;width:auto}
+.dx{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.dl{list-style:none;margin:0;padding:10px;display:grid;gap:4px;overflow-y:auto}
+.dl a{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;text-decoration:none}.dl a:hover,.dl a:focus-visible{background:var(--bg)}
+.dl svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:color-mix(in srgb,var(--sage) 35%,transparent);color:var(--olive-d)}
+.dl b{display:block;font-size:16px;font-weight:600;line-height:1.25}.dl small{font-size:13px;color:var(--mute)}
+.df{margin-top:auto;padding:16px 18px 22px;border-top:1px solid var(--line);display:grid;gap:8px}.df .btn{width:100%}.df p{font-size:13px;color:var(--mute);text-align:center}
+</style>
+<header class="top"><div class="wrap">
+  <button class="mbtn" id="mOpen" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a href="#inicio" aria-label="Inicio"><img class="logo" src="img/logo_color.png" alt="Hotel Mi Linda Tierra"></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#habitaciones">Habitaciones</a><a href="#experiencias">Experiencias</a><a href="#toro">Toro Bravo</a><a href="#pet">Pet Friendly</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="btn ol" href="#reservar">Reservar</a>
+</div></header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <div class="dh"><img src="img/logo_color.png" alt="Hotel Mi Linda Tierra"><button class="dx" id="mClose" type="button" aria-label="Cerrar menú">×</button></div>
+  <ul class="dl">
+    <li><a href="#platanar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c6 0 13-5 14-15C10 5 5 11 5 19Zm0 0 7-7"/></svg><span><b>Salón de eventos Platanar</b><small>Reuniones, celebraciones y empresas</small></span></a></li>
+    <li><a href="#toro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8"/></svg><span><b>Restaurante Toro Bravo</b><small>Gastronomía con identidad sancarleña</small></span></a></li>
+    <li><a href="#nosotros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10M10 20v-5h4v5"/></svg><span><b>Quiénes somos</b><small>Nuestra historia desde 2001</small></span></a></li>
+    <li><a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span><b>Contacto</b><small>WhatsApp 8521 2626</small></span></a></li>
+    <li><a href="#ubicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Ubicación</b><small>Ciudad Quesada, San Carlos</small></span></a></li>
+  </ul>
+  <div class="df"><a class="btn ol" href="#reservar">Reservar</a><a class="btn wa" href="#" data-wa="info">Escribir por WhatsApp</a></div>
+</aside>
+
+<!-- ===== Hero + reserva ===== -->
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,28,12,.15) 0%,rgba(20,28,12,.25) 40%,rgba(28,40,18,.86) 100%)}
+.hero .wrap{width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:700}.hero h1 span{display:block;font-weight:300;font-size:.62em;margin-top:10px;color:#e8ecd6}
+.hero .where{display:inline-block;margin-bottom:18px;font-size:14px;font-weight:500;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px}
+.book{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55)}
+.book h3{margin-bottom:14px}.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--mute)}
+.fld input,.fld select{font:16px 'Poppins',sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;width:100%}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0 4px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--olive)}
+.sum{font-size:14px;color:var(--mute);min-height:22px;margin:6px 0 12px}.sum b{color:var(--ink)}.sum.err{color:#b3261e}
+.book .btn{width:100%}.ota{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ota .btn{min-height:44px;font-size:14px}
+.note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center}
+@media(max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr;padding-top:120px}}
+</style>
+<section class="hero" id="inicio">
+  <img src="img/edificio-deluxe.jpg" alt="Edificio Deluxe de Hotel Mi Linda Tierra rodeado de vegetación">
+  <div class="wrap">
+    <div>
+      <span class="where">Ciudad Quesada, San Carlos · Costa Rica</span>
+      <h1>Nuestra tierra nos da identidad.<span>Nuestra hospitalidad hace que quieras volver.</span></h1>
+    </div>
+    <form class="book" id="reservar" novalidate>
+      <h3>Consultá disponibilidad</h3>
+      <div class="g2">
+        <label class="fld">Llegada<input type="date" id="in" required></label>
+        <label class="fld">Salida<input type="date" id="out" required></label>
+        <label class="fld">Huéspedes<select id="pax"></select></label>
+        <label class="fld">Habitación<select id="room"></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="pet"> Viajo con mi mascota</label>
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <button class="btn wa" type="submit" id="goWa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>Reservar por WhatsApp</button>
+      <div class="ota">
+        <a class="btn ghost" id="goBk" href="#" target="_blank" rel="noopener">Booking.com</a>
+        <a class="btn ghost" id="goEx" href="#" target="_blank" rel="noopener">Expedia</a>
+      </div>
+      <p class="note">WhatsApp 8521 2626 · Respondemos con tarifas y disponibilidad</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Cifras ===== -->
+<style>
+.facts{background:var(--olive);color:#fff}.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:26px max(5vw,16px);max-width:1240px}
+.facts b{display:block;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.1;color:var(--sage)}.facts span{font-size:14px;color:#e5ead2}
+@media(max-width:600px){.facts .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<div class="facts"><div class="wrap">
+  <div><b>37</b><span>habitaciones en dos edificios</span></div>
+  <div><b>2001</b><span>recibiendo huéspedes en San Carlos</span></div>
+  <div><b>6:30–9:30</b><span>desayuno típico todos los días</span></div>
+  <div><b>Pet Friendly</b><span>con Kit Patitas Felices</span></div>
+</div></div>
+
+<!-- ===== Quiénes somos ===== -->
+<style>
+.ns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ns .mis{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.ns .mis b{color:var(--olive);font-size:14px}
+:root[data-theme=dark] .ns .mis b{color:var(--sage)}
+.tl{list-style:none;margin:0;padding:0;position:relative}.tl::before{content:"";position:absolute;left:58px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;padding:10px 0}
+.tl b{font-size:18px;font-weight:700;color:var(--terra);text-align:right}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-17px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 4px var(--bg)}
+.tl strong{display:block;font-weight:600}.tl span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.ns{grid-template-columns:1fr}}
+</style>
+<section class="band" id="nosotros"><div class="wrap ns">
+  <div>
+    <h2>Quiénes somos</h2>
+    <p class="lead">Nacimos en 2001 como un pequeño hospedaje en Ciudad Quesada. Nuestro nombre se inspira en el himno de San Carlos: representa pertenencia, naturaleza, tradición y el orgullo por nuestra tierra.</p>
+    <div class="mis"><b>Nuestra promesa</b><p style="margin-top:6px">Hacer que cada huésped se sienta genuinamente bienvenido, desde la primera consulta hasta la despedida.</p></div>
+  </div>
+  <ol class="tl">
+    <li><b>2001</b><div><strong>El comienzo</strong><span>Cerca de diez habitaciones y una infraestructura sencilla.</span></div></li>
+    <li><b>2014</b><div><strong>Un nuevo paso</strong><span>Renovamos la recepción y la soda, y sumamos cuatro habitaciones Standard.</span></div></li>
+    <li><b>2024</b><div><strong>Nace el Edificio Deluxe</strong><span>Construido desde cero, cerca de la montaña y rodeado de naturaleza.</span></div></li>
+    <li><b>2025</b><div><strong>Nace Toro Bravo</strong><span>Nuestro restaurante, inspirado en la tradición ganadera sancarleña.</span></div></li>
+    <li><b>2026</b><div><strong>Una experiencia más completa</strong><span>Piscinas, jacuzzi, gimnasio y salón de eventos.</span></div></li>
+  </ol>
+</div></section>
+
+<!-- ===== Dos edificios ===== -->
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
+.bld{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.bld img{width:100%;aspect-ratio:16/10;object-fit:cover}.bld div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bld em{font-style:normal;font-weight:600;color:var(--terra);font-size:14px}.bld p{color:var(--mute)}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Dos edificios, dos experiencias</h2>
+  <p class="lead">Standard y Deluxe están en la misma propiedad, en edificios independientes. Elegí el que mejor acompañe tu viaje y disfrutá todas las instalaciones del hotel.</p>
+  <div class="duo">
+    <article class="bld"><img src="img/fachada-deluxe.jpg" alt="Fachada del Edificio Deluxe" loading="lazy"><div>
+      <em>Más espacio. Más tranquilidad. Más conexión con el entorno.</em><h3>Edificio Deluxe</h3>
+      <p>Construido desde cero en 2024, cerca de la montaña y lejos del ruido de la vía. Camas Queen, balcón, acabados de lujo y vegetación alrededor.</p>
+      <a class="btn ghost" href="#habitaciones" data-tab="deluxe" style="align-self:flex-start;margin-top:auto">Ver habitaciones Deluxe</a></div></article>
+    <article class="bld"><img src="img/edificio-standard.jpg" alt="Edificio Standard" loading="lazy"><div>
+      <em>Práctico, cómodo y funcional.</em><h3>Edificio Standard</h3>
+      <p>El origen de Mi Linda Tierra. Habitaciones funcionales y económicas, ideales para viajes de trabajo y estadías cortas, con acceso a todas las instalaciones.</p>
+      <a class="btn ghost" href="#habitaciones" data-tab="standard" style="align-self:flex-start;margin-top:auto">Ver habitaciones Standard</a></div></article>
+  </div>
+</div></section>
+
+<!-- ===== Habitaciones ===== -->
+<style>
+#habitaciones{background:var(--card);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 24px}.tabs button{font:600 15px 'Poppins',sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rm{border-radius:20px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;border:1px solid var(--line)}
+.rm .ph{aspect-ratio:4/3;background:var(--olive);display:grid;place-items:center;color:var(--sage);font-weight:700;font-size:56px;position:relative}
+.rm .ph img{width:100%;height:100%;object-fit:cover}.rm .ph small{position:absolute;bottom:12px;left:14px;font-size:13px;font-weight:500;color:#e5ead2}
+.rm .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{font-size:13px;font-weight:500;background:color-mix(in srgb,var(--sage) 28%,transparent);border-radius:999px;padding:4px 12px}
+.meta .pf{background:color-mix(in srgb,var(--terra) 18%,transparent);color:var(--terra)}
+.rm p{color:var(--mute);font-size:15px}.rm .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:14px}
+.amen{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.amen div{border-radius:20px;padding:20px 22px;background:var(--bg);border:1px solid var(--line)}.amen h3{font-size:16px;margin-bottom:10px}
+.amen ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}.amen li::before{content:"✓ ";color:var(--olive);font-weight:700}
+@media(max-width:900px){.rooms{grid-template-columns:1fr 1fr}}@media(max-width:600px){.rooms,.amen{grid-template-columns:1fr}}
+</style>
+<section class="band" id="habitaciones"><div class="wrap">
+  <h2>Nuestras habitaciones</h2>
+  <p class="lead">Desde una persona hasta grupos grandes: siempre con limpieza, comodidad y la atención cercana que nos distingue.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="rooms" id="rooms" role="tabpanel"></div>
+  <div class="amen">
+    <div><h3>En Standard y Deluxe</h3><ul id="amA"></ul></div>
+    <div><h3>Además en Deluxe</h3><ul id="amB"></ul></div>
+  </div>
+</div></section>
+
+<!-- ===== Experiencias ===== -->
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:stretch}
+.exp>figure{margin:0;border-radius:24px;overflow:hidden;position:relative;min-height:360px}.exp>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.exp>figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(20,28,12,.7);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.tile svg{flex:none;width:36px;height:36px;padding:7px;border-radius:12px;background:color-mix(in srgb,var(--sage) 35%,transparent);color:var(--olive-d)}
+:root[data-theme=dark] .tile svg{color:var(--sage)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile svg{color:var(--sage)}}
+.tile b{display:block;font-size:15px}.tile span{font-size:13px;color:var(--mute);line-height:1.45}
+.bf{margin-top:24px;background:var(--olive);color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.bf b{font-size:clamp(30px,4vw,44px);line-height:1;color:var(--sage)}.bf p{color:#e5ead2}
+@media(max-width:860px){.exp{grid-template-columns:1fr}.exp>figure{min-height:260px}}@media(max-width:480px){.tiles{grid-template-columns:1fr}.bf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="experiencias"><div class="wrap">
+  <h2>Todo en un mismo lugar</h2>
+  <p class="lead">Despertá con desayuno típico, pasá la tarde en la piscina, relajate en el jacuzzi y volvé a descansar, sin salir del hotel.</p>
+  <div class="exp">
+    <figure><img src="img/deluxe-balcon.jpg" alt="Vista desde el balcón de una habitación Deluxe hacia la vegetación" loading="lazy"><figcaption>Balcón Deluxe</figcaption></figure>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="bf"><b>6:30<br>9:30</b><p><strong style="color:#fff">El desayuno, el primer gesto de hospitalidad del día.</strong><br>Desayuno típico costarricense con gallo pinto, huevo, plátano, salchichón o queso, café y jugo de naranja 100% natural. También omelette.</p></div>
+</div></section>
+
+<!-- ===== Toro Bravo ===== -->
+<style>
+#toro{background:#16130f;color:#f3ede2;padding:0}
+.tb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:560px}
+.tb figure{margin:0;position:relative;min-height:360px}.tb figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb .tx{padding:clamp(32px,5vw,72px) max(5vw,20px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tb .tag{color:#ff6a3d;font-weight:600;font-size:14px}
+.tb h2{color:#fff}.tb p{color:#cfc6b6;max-width:52ch}
+.tb ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.tb li{font-size:13px;font-weight:500;border:1px solid #3d342a;border-radius:999px;padding:6px 14px;color:#e8dfcf}
+.tb .sign{width:100%;max-width:340px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:8px;box-shadow:0 20px 50px -20px #000}
+.tb .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.tb .tbb{background:#E0401C;color:#fff}
+@media(max-width:860px){.tb{grid-template-columns:1fr}.tb .sign{display:none}}
+</style>
+<section id="toro"><div class="tb">
+  <figure><img src="img/toro-bravo-entrada.jpg" alt="Entrada del Restaurante Toro Bravo iluminada de noche" loading="lazy"></figure>
+  <div class="tx">
+    <span class="tag">Restaurante del hotel</span>
+    <h2>Toro Bravo</h2>
+    <p>Una propuesta gastronómica con identidad sancarleña. Su nombre rinde homenaje a la tradición ganadera de San Carlos, parte de la historia y la cultura de nuestra región.</p>
+    <p>Abierto para huéspedes y visitantes, y con servicio de catering para los eventos y actividades del hotel.</p>
+    <ul><li>Gastronomía</li><li>Catering para eventos</li><li>Grupos y celebraciones</li></ul>
+    <div class="acts"><a class="btn tbb" href="#" data-wa="toro">Consultar en Toro Bravo</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px #4a3f33" href="#" data-wa="catering">Catering para mi evento</a></div>
+  </div>
+</div></section>
+
+<!-- ===== Platanar ===== -->
+<style>
+#platanar{background:#0d0d0b;color:#efe6cf}
+.pl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pl img{width:100%;max-width:440px;border-radius:24px;margin:0 auto}
+.pl .tag{color:#d4ae5a;font-weight:600;font-size:14px}.pl h2{color:#f4e6c2;margin-top:6px}.pl p{color:#bfb59c;margin-top:12px;max-width:56ch}
+.pl ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pl li{border:1px solid #3a3222;border-radius:14px;padding:12px 14px;font-size:14px;color:#e6dbbd}.pl li b{display:block;color:#d4ae5a;font-size:13px;font-weight:600}
+.pl .gold{background:linear-gradient(180deg,#e2c37a,#b98f3e);color:#1a150b;margin-top:22px}
+@media(max-width:760px){.pl{grid-template-columns:1fr}.pl img{max-width:300px}}@media(max-width:420px){.pl ul{grid-template-columns:1fr}}
+</style>
+<section class="band" id="platanar"><div class="wrap pl">
+  <img src="img/platanar-logo.jpg" alt="Logo de Platanar Salón y Eventos" loading="lazy">
+  <div>
+    <span class="tag">Salón de eventos del hotel</span>
+    <h2>Platanar Salón &amp; Eventos</h2>
+    <p>Un espacio para reuniones, capacitaciones, celebraciones familiares y actividades empresariales. Mi Linda Tierra no solamente recibe huéspedes: también recibe momentos importantes.</p>
+    <ul>
+      <li><b>Hospedaje</b>Para invitados que vienen de otras zonas</li>
+      <li><b>Alimentación</b>Catering de Restaurante Toro Bravo</li>
+      <li><b>Parqueo</b>Amplio, dentro de la propiedad</li>
+      <li><b>Todo en un lugar</b>Más fácil de organizar</li>
+    </ul>
+    <a class="btn gold" href="#" data-wa="evento">Cotizar mi evento</a>
+  </div>
+</div></section>
+
+<!-- ===== Pet Friendly ===== -->
+<style>
+#pet{background:var(--sage);color:#26301a}#pet .lead{color:#3c4a2a}
+.petg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start;margin-top:8px}
+.kit{background:#fbf8ef;border-radius:24px;padding:24px 26px;color:#2B3320}.kit h3{margin-bottom:12px}
+.kit ul{margin:0;padding:0;list-style:none;columns:2;column-gap:20px;font-size:14px}.kit li{break-inside:avoid;padding:4px 0;border-bottom:1px dashed #ddd5bf}
+blockquote{margin:22px 0 0;font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.3}
+#pet .btn{margin-top:22px}
+@media(max-width:760px){.petg{grid-template-columns:1fr}}@media(max-width:420px){.kit ul{columns:1}}
+</style>
+<section class="band" id="pet"><div class="wrap petg">
+  <div>
+    <h2>Viajar juntos también es parte de la experiencia</h2>
+    <p class="lead">Recibimos mascotas en habitaciones Deluxe seleccionadas, con limpieza y desinfección especial después de cada estadía.</p>
+    <blockquote>“Cada huésped, incluso aquellos de cuatro patas, merece sentirse como en casa.”</blockquote>
+    <a class="btn ol" href="#" data-wa="pet">Reservar con mi mascota</a>
+  </div>
+  <div class="kit"><h3>Kit Patitas Felices</h3><ul id="kit"></ul></div>
+</div></section>
+
+<!-- ===== Galería ===== -->
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px;scrollbar-width:thin}
+.gal button{flex:0 0 min(78vw,420px);scroll-snap-align:start;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--line);aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal button:hover img{transform:scale(1.04)}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}.galnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px)}dialog::backdrop{background:rgba(10,14,6,.88)}
+dialog img{max-height:82vh;border-radius:14px;margin:0 auto}dialog p{color:#fff;text-align:center;margin-top:10px;font-size:14px}
+dialog .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+</style>
+<section class="band" id="galeria"><div class="wrap">
+  <h2>Conocé el hotel</h2>
+  <div class="gal" id="gal"></div>
+  <div class="galnav"><button type="button" id="gPrev" aria-label="Anterior">‹</button><button type="button" id="gNext" aria-label="Siguiente">›</button></div>
+</div></section>
+<dialog id="lb"><button class="x" id="lbX" aria-label="Cerrar">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<!-- ===== Contacto ===== -->
+<style>
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ct a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s}.ct a:hover{transform:translateY(-2px)}
+.ct b{font-size:18px}.ct span{color:var(--mute);font-size:14px}.ct .w{background:var(--wa);border-color:var(--wa);color:#fff}.ct .w span{color:#e3f7ea}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contacto"><div class="wrap">
+  <h2>Contacto</h2>
+  <p class="lead">Escribinos para tarifas, disponibilidad, eventos o cualquier consulta. Con gusto te orientamos para elegir la mejor opción.</p>
+  <div class="ct">
+    <a class="w" href="#" data-wa="info"><b>WhatsApp 8521 2626</b><span>Reservas, tarifas y consultas</span></a>
+    <a href="#" id="cBk" target="_blank" rel="noopener"><b>Booking.com</b><span>Reservá con tus fechas</span></a>
+    <a href="#" id="cEx" target="_blank" rel="noopener"><b>Expedia</b><span>Reservá con tus fechas</span></a>
+  </div>
+</div></section>
+
+<!-- ===== Ubicación ===== -->
+<style>
+#ubicacion{background:var(--olive-d);color:#fff}#ubicacion .lead{color:#dfe5cc}
+.loc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.loc ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}.loc li{display:flex;gap:10px;align-items:baseline}.loc li b{color:var(--sage);min-width:7.5em;font-weight:600}
+.loc .acts{display:flex;flex-wrap:wrap;gap:10px}.loc .ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+@media(max-width:760px){.loc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ubicacion"><div class="wrap loc">
+  <div>
+    <h2>Céntricos y rodeados de naturaleza</h2>
+    <p class="lead">Estamos en Ciudad Quesada, con acceso cómodo a los servicios de la zona, y el sector Deluxe junto a la montaña para descansar en silencio.</p>
+    <ul>
+      <li><b>Dirección</b><span>Ciudad Quesada, San Carlos, Alajuela</span></li>
+      <li><b>WhatsApp</b><span>8521 2626</span></li>
+      <li><b>Instalaciones</b><span>Amplio parqueo, Wi-Fi, salón de eventos y restaurante Toro Bravo</span></li>
+    </ul>
+  </div>
+  <div class="acts">
+    <a class="btn wa" href="#" data-wa="info">Escribinos por WhatsApp</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hotel+Mi+Linda+Tierra+Ciudad+Quesada" target="_blank" rel="noopener">Ver en Google Maps</a>
+  </div>
+</div></section>
+
+<!-- ===== Pie ===== -->
+<style>
+footer{background:#1d2614;color:#cfd6bd;padding:40px max(5vw,16px) 96px}footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer img{height:84px;width:auto}footer p{font-size:14px}footer nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px -6px rgba(0,0,0,.45);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55),0 10px 28px -6px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 16px rgba(31,168,85,0),0 10px 28px -6px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0),0 10px 28px -6px rgba(0,0,0,.45)}}
+</style>
+<footer><div class="wrap">
+  <img src="img/logo_white.png" alt="Hotel Mi Linda Tierra">
+  <div><p><strong style="color:#fff">Inspirados por nuestra tierra. Guiados por la hospitalidad.</strong></p><p>Ciudad Quesada, San Carlos · WhatsApp 8521 2626</p></div>
+  <nav><a href="#" id="fBk" target="_blank" rel="noopener">Booking.com</a><a href="#" id="fEx" target="_blank" rel="noopener">Expedia</a><a href="#reservar">Reservar</a></nav>
+</div></footer>
+<a class="fab" href="#" data-wa="info" aria-label="Escribir por WhatsApp al 8521 2626" target="_blank" rel="noopener"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<script>
+{
+/* ===== CONFIG: editar aquí ===== */
+const CONFIG={
+  whatsapp:'50685212626',
+  // Reemplazar por el enlace exacto de la propiedad en Booking.com (Extranet → Ver propiedad)
+  booking:'https://www.booking.com/searchresults.es.html?ss=Hotel+Mi+Linda+Tierra%2C+Quesada%2C+Costa+Rica',
+  expedia:'https://www.expedia.com/Quesada-Hotels-Hotel-Mi-Linda-Tierra.h42693861.Hotel-Information'
+};
+const ROOMS={
+  standard:{label:'Standard',items:[
+    {n:'Standard Matrimonial',beds:'1 cama matrimonial',cap:2,img:'standard-matrimonial',d:'Cómoda y funcional, ideal para una persona o pareja.'},
+    {n:'Standard Doble',beds:'2 camas matrimoniales',cap:4,img:'standard-doble',d:'Para parejas, familias pequeñas o compañeros de viaje de trabajo.'},
+    {n:'Standard Triple',beds:'2 individuales + 1 matrimonial',cap:4,img:'standard-triple',d:'Más flexibilidad para familias y grupos pequeños.'}]},
+  deluxe:{label:'Deluxe',items:[
+    {n:'Deluxe Sencilla',beds:'1 cama Queen',cap:2,img:'deluxe-habitacion',d:'Más comodidad y tranquilidad para parejas y viajeros individuales.',pet:1},
+    {n:'Deluxe Doble',beds:'2 camas Queen',cap:4,img:'deluxe-balcon',d:'Amplitud y versatilidad para familias, parejas o grupos pequeños.',pet:1},
+    {n:'Deluxe Triple',beds:'3 camas Queen',cap:6,img:'fachada-deluxe',d:'Espacio para compartir en familia o grupo con mayor comodidad.',pet:1}]},
+  familiar:{label:'Familiares',items:[
+    {n:'Múltiple Familiar',beds:'Camarotes individuales',cap:'12–15',img:'',d:'Habitaciones amplias con varios baños y duchas, para familias numerosas, delegaciones y grupos.'}]}
+};
+const AM_A=['Aire acondicionado','Televisión','Wi-Fi','Escritorio','Cortinas blackout','Armario','Secadora de cabello','Shampoo y acondicionador','Botellas de vidrio reutilizables'];
+const AM_B=['Sofá','Refrigeradora pequeña','Coffee maker con café','Plancha y tabla','Balcón'];
+const EXP=[
+  ['Piscina para adultos','Para descansar y desconectarse de la rutina.','M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.5-1.5S19 17 21 17M3 21c2 0 2-1.5 4.5-1.5S10 21 12 21s2-1.5 4.5-1.5S19 21 21 21M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8'],
+  ['Piscina para niños','Un espacio aparte para los más pequeños.','M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18M7 14l5-2 5 2'],
+  ['Jacuzzi','Relajación después de un día en San Carlos.','M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM8 9c0-1.5 1-1.5 1-3M12 9c0-1.5 1-1.5 1-3M16 9c0-1.5 1-1.5 1-3'],
+  ['Gimnasio','Mantené tu rutina durante la estadía.','M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12'],
+  ['Salón de eventos','Reuniones, capacitaciones y celebraciones.','M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 20h16'],
+  ['Restaurante Toro Bravo','Gastronomía y catering con identidad sancarleña.','M5 4v7a3 3 0 0 0 6 0V4M8 4v16M16 4c-2 2-2 6 0 8v8'],
+  ['Amplio parqueo','Espacio cómodo y seguro para tu vehículo.','M5 20V4h7a5 5 0 0 1 0 10H5'],
+  ['Agua y menos plástico','Dispensadores de agua potable y máquina de hielo.','M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z']
+];
+const KIT=['Correa','Bowl para alimento','Bowl para agua','Pad de silicona','Cobijita','Shampoo para mascotas','Perfume','Talco','Cepillo','Snack','Juguete','Botella con bebedero','Toallas de papel','Pads de entrenamiento','Bolsas biodegradables','Desinfectante','Tarjeta de veterinario de emergencia'];
+const GAL=[['edificio-deluxe','Edificio Deluxe'],['toro-bravo-entrada','Restaurante Toro Bravo'],['fachada-deluxe','Entrada del hotel'],['deluxe-habitacion','Habitación Deluxe'],['deluxe-balcon','Balcón Deluxe'],['standard-doble','Standard Doble'],['standard-triple','Standard Triple'],['standard-matrimonial','Habitación Standard'],['standard-escritorio','Espacio de trabajo'],['toro-bravo-rotulo','Toro Bravo'],['bano','Baño'],['pasillo','Pasillo Deluxe'],['edificio-standard','Edificio Standard'],['escaleras','Accesos']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=s=>parse(s).toLocaleDateString('es-CR',{weekday:'short',day:'numeric',month:'short'});
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+
+/* --- reserva --- */
+const today=new Date();today.setHours(0,0,0,0);
+const fri=new Date(today);fri.setDate(today.getDate()+((5-today.getDay()+7)%7||7));
+const sun=new Date(fri);sun.setDate(fri.getDate()+2);
+$('in').value=ymd(fri);$('out').value=ymd(sun);$('in').min=ymd(today);
+$('pax').innerHTML=[1,2,3,4,5,6,8,10,12,15].map(n=>`<option value="${n}"${n===2?' selected':''}>${n} ${n===1?'persona':'personas'}</option>`).join('');
+$('room').innerHTML='<option value="">Sin preferencia</option>'+Object.values(ROOMS).flatMap(g=>g.items).map(r=>`<option>${esc(r.n)}</option>`).join('');
+function state(){
+  const a=$('in').value,b=$('out').value,p=+$('pax').value,r=$('room').value,pet=$('pet').checked;
+  const nights=a&&b?Math.round((parse(b)-parse(a))/864e5):0;
+  return {a,b,p,r,pet,nights,ok:nights>0&&parse(a)>=today};
+}
+function render(){
+  const s=state(),sum=$('sum');
+  if(!s.a||!s.b){sum.className='sum err';sum.textContent='Elegí las fechas de llegada y salida.'}
+  else if(!s.ok){sum.className='sum err';sum.textContent='La salida debe ser después de la llegada.'}
+  else{sum.className='sum';sum.innerHTML=`<b>${s.nights} ${s.nights===1?'noche':'noches'}</b> · ${esc(nice(s.a))} → ${esc(nice(s.b))}${s.pet?' · con mascota (Deluxe)':''}`}
+  const q=s.ok?`&checkin=${s.a}&checkout=${s.b}&group_adults=${s.p}&no_rooms=1`:'';
+  const bk=CONFIG.booking+(CONFIG.booking.includes('?')?'':'?')+q.replace(/^&/,CONFIG.booking.includes('?')?'&':'');
+  const ex=CONFIG.expedia+(s.ok?`?chkin=${s.a}&chkout=${s.b}&rm1=a${s.p}`:'');
+  $('goBk').href=bk;$('goEx').href=ex;$('cBk').href=bk;$('cEx').href=ex;$('fBk').href=bk;$('fEx').href=ex;
+}
+function msgReserva(){
+  const s=state();
+  return ['Hola, Hotel Mi Linda Tierra. Quisiera consultar disponibilidad:',
+    `• Llegada: ${nice(s.a)}`,`• Salida: ${nice(s.b)} (${s.nights} ${s.nights===1?'noche':'noches'})`,
+    `• Huéspedes: ${s.p}`,`• Habitación: ${s.r||'Sin preferencia'}`, s.pet?'• Viajo con mi mascota':'','¡Gracias!'].filter(Boolean).join('\n');
+}
+['in','out','pax','room','pet'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='in'){$('out').min=$('in').value;if(state().nights<=0){const d=parse($('in').value);d.setDate(d.getDate()+1);$('out').value=ymd(d)}}if(id==='pet'&&$('pet').checked&&!/Deluxe/.test($('room').value))$('room').value='Deluxe Sencilla';render()}));
+$('reservar').addEventListener('submit',e=>{e.preventDefault();render();if(!state().ok){$('in').focus();return}
+  const a=document.createElement('a');a.href=waLink(msgReserva());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+document.addEventListener('click',e=>{
+  const w=e.target.closest('[data-wa]');if(!w)return;
+  const k=w.dataset.wa;let t='Hola, Hotel Mi Linda Tierra. Quisiera información sobre el hotel.';
+  if(k==='toro')t='Hola, quisiera información del Restaurante Toro Bravo (horario y menú).';
+  if(k==='catering')t='Hola, quisiera cotizar catering de Toro Bravo para un evento.';
+  if(k==='evento')t='Hola, quisiera cotizar un evento en Platanar Salón & Eventos (fecha, cantidad de personas y tipo de actividad).';
+  if(k==='pet')t='Hola, Hotel Mi Linda Tierra. Quisiera reservar una habitación Deluxe Pet Friendly para viajar con mi mascota.';
+  if(k.startsWith('room:'))t=`Hola, Hotel Mi Linda Tierra. Quisiera información y tarifas de la habitación ${k.slice(5)}.`;
+  w.href=waLink(t);w.target='_blank';w.rel='noopener';
+});
+render();
+
+/* --- menú lateral --- */
+const dr=$('drawer'),mo=$('mOpen');
+const setMenu=o=>{document.body.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);mo.setAttribute('aria-expanded',o);if(o)dr.querySelector('a').focus();else mo.focus({preventScroll:true})};
+mo.onclick=()=>setMenu(true);$('mClose').onclick=()=>setMenu(false);$('scrim').onclick=()=>setMenu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))setMenu(false)});
+dr.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#')&&a.getAttribute('href').length>1){setMenu(false)}});
+
+/* --- habitaciones --- */
+let cur='deluxe';
+function drawRooms(){
+  $('tabs').innerHTML=Object.entries(ROOMS).map(([k,g])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}">${esc(g.label)}</button>`).join('');
+  $('rooms').innerHTML=ROOMS[cur].items.map(r=>`<article class="rm"><div class="ph">${r.img?`<img src="img/${r.img}.jpg" alt="${esc(r.n)}" loading="lazy">`:`${esc(r.cap)}<small>personas por habitación</small>`}</div>
+    <div class="bd"><h3>${esc(r.n)}</h3><div class="meta"><span>${esc(r.beds)}</span><span>Hasta ${esc(r.cap)} personas</span>${r.pet?'<span class="pf">Pet Friendly*</span>':''}</div>
+    <p>${esc(r.d)}</p><a class="btn wa" href="#" data-wa="room:${esc(r.n)}">Consultar tarifa</a></div></article>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;drawRooms();try{localStorage.setItem('mlt-tab',cur)}catch(_){}});
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.tab;drawRooms()}));
+try{const t=localStorage.getItem('mlt-tab');if(ROOMS[t])cur=t}catch(_){}
+drawRooms();
+$('amA').innerHTML=AM_A.map(x=>`<li>${esc(x)}</li>`).join('');$('amB').innerHTML=AM_B.map(x=>`<li>${esc(x)}</li>`).join('');
+$('rooms').insertAdjacentHTML('afterend','<p class="note" style="text-align:left">*Pet Friendly en habitaciones Deluxe seleccionadas.</p>');
+
+/* --- experiencias, kit --- */
+$('tiles').innerHTML=EXP.map(([t,d,p])=>`<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join('');
+$('kit').innerHTML=KIT.map(x=>`<li>${esc(x)}</li>`).join('');
+
+/* --- galería + lightbox --- */
+$('gal').innerHTML=GAL.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(c)}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></button>`).join('');
+const step=dir=>{const g=$('gal'),w=g.firstElementChild.getBoundingClientRect().width+14;g.scrollBy({left:dir*w,behavior:'smooth'})};
+$('gPrev').onclick=()=>step(-1);$('gNext').onclick=()=>step(1);
+$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let li=0;const lb=$('lb');
+const show=i=>{li=(i+GAL.length)%GAL.length;$('lbImg').src=`img/${GAL[li][0]}.jpg`;$('lbImg').alt=GAL[li][1];$('lbCap').textContent=`${GAL[li][1]} · ${li+1}/${GAL.length}`};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+$('lbX').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+}
+</script>
+</body>
+</html>
