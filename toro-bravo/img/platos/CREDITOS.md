@@ -5,12 +5,11 @@ Todas fueron recortadas y con ajuste de color (cambios hechos para este sitio). 
 
 > Los créditos se muestran en la página ("Créditos de las fotos", bajo la carta) porque `CONFIG.creditos` está en `true`: las licencias CC BY y CC BY-SA lo exigen. Si una foto se reemplaza por una propia, borrá su fila aquí y quitá `ref` y `cr` en `FOTOS`.
 >
-> `gallon-sancarleno.jpg` ya es foto propia (Instagram @torobravoresta), por eso no está en esta tabla.
+> Ya son fotos propias, por eso no están en esta tabla: `gallon-sancarleno.jpg` (Instagram @torobravoresta) y `toro-bravo-black.jpg` (cuadro del video de la hamburguesa).
 
 | Archivo | Plato | Foto original | Autor | Licencia |
 |---|---|---|---|---|
 | `rib-eye.jpg` | Rib Eye Premium Angus | [Medium-rare Steak mit Kräutern.jpg](https://commons.wikimedia.org/wiki/File:Medium-rare_Steak_mit_Kr%C3%A4utern.jpg) | Tim Reckmann | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
-| `toro-bravo-black.jpg` | Toro Bravo Black | [Hamburger Montagnard, Bistro Burger, Montparnasse, Paris 003.jpg](https://commons.wikimedia.org/wiki/File:Hamburger_Montagnard,_Bistro_Burger,_Montparnasse,_Paris_003.jpg) | Guilhem Vellut from Paris, France | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `las-ahumadas.jpg` | Las Ahumadas del Toro | [Glacier Brewhouse - BBQ ribs (2855239227).jpg](https://commons.wikimedia.org/wiki/File:Glacier_Brewhouse_-_BBQ_ribs_(2855239227).jpg) | WordRidden from Brighton, United Kingdom | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `la-embestida.jpg` | Medallones La Embestida | [Inn, Gasthaus Heinemann in Bremke-Gleichen.jpg](https://commons.wikimedia.org/wiki/File:Inn,_Gasthaus_Heinemann_in_Bremke-Gleichen.jpg) | Nemracc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `anzuelo-bravo.jpg` | Anzuelo Bravo | [Ceviche de pescado y langostinos 05082009.JPG](https://commons.wikimedia.org/wiki/File:Ceviche_de_pescado_y_langostinos_05082009.JPG) | Dtarazona | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

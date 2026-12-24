@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toro Bravo · Restaurante de carnes en Ciudad Quesada, San Carlos</title>
-<meta name="claude:search" content="Sitio web de un restaurante de carnes a la brasa en Ciudad Quesada, San Carlos, Costa Rica. Muestra los cortes destacados con foto, la carta completa con precios en colones y miniaturas de cada plato, una galería de fotos de la cocina, una guía de términos y un formulario para reservar mesa por WhatsApp. Diseño oscuro en verde profundo, crema y rojo, estilo steakhouse.">
+<meta name="claude:search" content="Sitio web de un restaurante de carnes a la brasa en Ciudad Quesada, San Carlos, Costa Rica. Muestra los cortes destacados con foto (y un video del chef presentando la hamburguesa Toro Bravo Black), la carta completa con precios en colones y miniaturas de cada plato, una galería de fotos de la cocina, una guía de términos y un formulario para reservar mesa por WhatsApp. Diseño oscuro en verde profundo, crema y rojo, estilo steakhouse.">
 <meta name="description" content="Toro Bravo: cortes a la brasa, Rib Eye Premium Angus, costillas ahumadas y cocina con identidad sancarleña en Ciudad Quesada, San Carlos. Reservá tu mesa en línea.">
 <meta name="theme-color" content="#0C1C17">
 <meta property="og:type" content="restaurant">
@@ -159,6 +159,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cut .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cut .ph i{font:italic 500 clamp(26px,3vw,40px)/1.1 'Playfair Display',serif;color:rgba(243,236,221,.18);padding:24px;text-align:center}
 .cut .ai{position:absolute;left:12px;bottom:12px;font-size:13px;background:rgba(12,28,23,.8);padding:3px 10px;border-radius:3px;color:var(--mute)}
+.cut .vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(180deg,transparent 55%,rgba(6,14,11,.6));color:#fff;font:inherit;cursor:pointer;display:grid;place-items:center}
+.cut .vplay .pi{width:72px;height:72px;border-radius:50%;background:rgba(194,54,26,.94);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:transform .2s}
+.cut .vplay .pi::before{content:'';margin-left:6px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
+.cut .vplay .vl{position:absolute;left:12px;bottom:12px;font-size:15px;font-weight:600;background:rgba(12,28,23,.85);padding:7px 12px;border-radius:3px}
+.cut .vplay:hover .pi,.cut .vplay:focus-visible .pi{transform:scale(1.08)}
+.cut .vplay:focus-visible{outline:3px solid var(--laton);outline-offset:-3px}
+.vd video{width:min(94vw,1000px,calc((100dvh - 110px) * 4 / 3));max-height:calc(100dvh - 110px);aspect-ratio:4/3;background:#000;border-radius:4px;align-self:center}
+@media(prefers-reduced-motion:reduce){.cut .vplay .pi{transition:none}}
 .cut .bd{padding:18px 20px 22px;display:grid;gap:6px}
 .cut .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .cut h3{font-size:22px}.cut.star h3{font-size:clamp(26px,3vw,36px)}
@@ -265,6 +273,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
   <ul class="gal" id="gal"></ul>
 </div></section>
+<dialog class="lb vd" id="vd" aria-label="Video">
+  <div class="bar"><span id="vdN"></span><button type="button" id="vdX" aria-label="Cerrar video">×</button></div>
+  <video id="vdV" controls playsinline preload="none"></video>
+</dialog>
 <dialog class="lb" id="lb" aria-label="Foto ampliada">
   <div class="bar"><span id="lbN"></span><button type="button" id="lbX" aria-label="Cerrar">×</button></div>
   <img id="lbI" alt="">
@@ -444,11 +456,12 @@ const MENU=[
 ];
 /* Fotos: archivo en img/platos/ con el nombre exacto del plato (o de la categoría, p. ej. 'Bebidas', para una foto de encabezado).
    ref:1 = foto referencial (no es de nuestra cocina): muestra el aviso. cr = créditos (autor, licencia y fuente), obligatorios en fotos CC BY / CC BY-SA.
+   v = video en video/ (se abre al tocar la foto; solo en los cortes destacados), vd = duración que se muestra en el botón.
    Hoy todas son fotos libres de Wikimedia Commons, recortadas y con ajuste de color. Al tener fotos propias, reemplazá el archivo y quitá ref y cr. */
 const FOTOS={
   'Rib Eye Premium Angus':{f:'rib-eye.jpg',ref:1,cr:{a:'Tim Reckmann',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Medium-rare_Steak_mit_Kr%C3%A4utern.jpg'}},
   'Gallón Sancarleño':{f:'gallon-sancarleno.jpg'}, // foto propia (Instagram @torobravoresta)
-  'Toro Bravo Black':{f:'toro-bravo-black.jpg',ref:1,cr:{a:'Guilhem Vellut from Paris, France',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Hamburger_Montagnard,_Bistro_Burger,_Montparnasse,_Paris_003.jpg'}},
+  'Toro Bravo Black':{f:'toro-bravo-black.jpg',v:'toro-bravo-black.mp4',vd:'1 min'}, // foto y video propios (video del chef presentando la hamburguesa)
   'Las Ahumadas del Toro':{f:'las-ahumadas.jpg',ref:1,cr:{a:'WordRidden from Brighton, United Kingdom',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Glacier_Brewhouse_-_BBQ_ribs_(2855239227).jpg'}},
   'Medallones La Embestida':{f:'la-embestida.jpg',ref:1,cr:{a:'Nemracc',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Inn,_Gasthaus_Heinemann_in_Bremke-Gleichen.jpg'}},
   'Anzuelo Bravo':{f:'anzuelo-bravo.jpg',ref:1,cr:{a:'Dtarazona',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Ceviche_de_pescado_y_langostinos_05082009.JPG'}},
@@ -490,12 +503,20 @@ const cuts=all.filter(i=>i.cut).sort((a,b)=>(b.star||0)-(a.star||0));
 $('cuts').innerHTML=cuts.map(i=>{
   const f=FOTOS[i.n];
   return `<article class="cut${i.star?' star':''}">
-    <div class="ph${f?'':' np'}">${f?`<img src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy">${f.ref?'<span class="ai">Foto referencial</span>':''}`:`<i aria-hidden="true">${esc(i.n)}</i>`}</div>
+    <div class="ph${f?'':' np'}">${f?`<img src="img/platos/${esc(f.f)}" alt="${esc(i.n)}" loading="lazy">${f.ref?'<span class="ai">Foto referencial</span>':''}${f.v?`<button type="button" class="vplay" data-v="${esc(f.v)}" data-t="${esc(i.n)}" aria-label="Ver el video de ${esc(i.n)}"><span class="pi" aria-hidden="true"></span><span class="vl">Ver video${f.vd?' · '+esc(f.vd):''}</span></button>`:''}`:`<i aria-hidden="true">${esc(i.n)}</i>`}</div>
     <div class="bd"><div class="row"><h3>${esc(i.n)}</h3><span class="pr">${col(i.p)}</span></div>
     ${i.x?`<span class="tag">${esc(i.x)}</span>`:''}${i.star?'<span class="tag">El corte insignia de la casa</span>':''}
     ${i.d?`<p>${esc(i.d)}</p>`:''}</div></article>`}).join('');
 
 if(Object.values(FOTOS).some(f=>f.ref))$('aiNote').hidden=false;
+/* Video de un plato: se carga solo al tocar la foto */
+{const vd=$('vd'),vdV=$('vdV');
+  $('cuts').addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;
+    vdV.poster=b.parentElement.querySelector('img').src;vdV.src='video/'+b.dataset.v;$('vdN').textContent=b.dataset.t;
+    vd.showModal();vdV.play().catch(()=>{})});
+  $('vdX').onclick=()=>vd.close();
+  vd.addEventListener('click',e=>{if(e.target===vd)vd.close()});
+  vd.addEventListener('close',()=>vdV.pause());}
 const creds=Object.entries(FOTOS).filter(([,f])=>f.cr);
 if(CONFIG.creditos&&creds.length){$('cred').hidden=false;$('credList').innerHTML=creds.map(([n,f])=>`<li><b>${esc(n)}:</b> foto de <a href="${esc(f.cr.src)}" target="_blank" rel="noopener">${esc(f.cr.a)}</a>, <a href="${esc(f.cr.lu)}" target="_blank" rel="noopener">${esc(f.cr.l)}</a></li>`).join('')}
 
