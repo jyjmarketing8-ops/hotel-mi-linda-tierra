@@ -33,7 +33,9 @@ En Costa Rica el término más crudo se dice **azul** (no "rojo"). La guía mues
 - Imágenes JPG, máx. 1600 px de ancho, calidad ~80.
 
 ## Publicación
-- Publicado en Vercel, proyecto `restaurantorobravo`, desde la carpeta `toro-bravo/` como raíz del sitio.
+- Publicado en **https://restaurantorobravo.vercel.app** (enlace de la bio de Instagram).
+- Vive en el proyecto de Vercel `hotel-mi-linda-tierra` (el token no puede crear proyectos nuevos). El dominio `restaurantorobravo.vercel.app` está asignado a la rama `claude/sleepy-cannon-lncpvf`: cada push a esa rama lo actualiza. `vercel.json` (raíz del repo) redirige `/` de ese dominio a `/toro-bravo/`. El hotel sigue en `hotel-mi-linda-tierra.vercel.app` desde `main`.
+- Si la rama se fusiona a `main`, cambiá en Vercel → Settings → Domains la rama del dominio a `main`.
 
 ## Pendientes
 - Logo de Toro Bravo en PNG/SVG (hoy se usa una marca tipográfica).

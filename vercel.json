@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "restaurantorobravo.vercel.app" }],
+      "destination": "/toro-bravo/",
+      "permanent": false
+    }
+  ]
+}
