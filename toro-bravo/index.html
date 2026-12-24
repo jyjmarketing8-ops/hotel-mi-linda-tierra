@@ -231,7 +231,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
   <div class="tabs" role="tablist" aria-label="Categorías de la carta" id="tabs"></div>
   <div id="menu"></div>
-  <p class="fine" id="aiNote" hidden>Las fotos de platos son referenciales (de bancos de imágenes libres) mientras tomamos fotos de nuestra cocina.</p>
+  <p class="fine" id="aiNote" hidden>Las fotos marcadas como referenciales son de bancos de imágenes libres, mientras tomamos fotos de nuestra cocina.</p>
   <details class="cred" id="cred" hidden><summary>Créditos de las fotos</summary><ul id="credList"></ul>
     <p>Fotos de Wikimedia Commons, recortadas y con ajuste de color. Las adaptadas de fotos CC BY-SA se comparten con la misma licencia.</p></details>
 </div></section>
@@ -401,10 +401,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 const CONFIG={
   whatsapp:'50689803030',            // WhatsApp de reservas de Toro Bravo (8980 3030)
   mapa:'https://www.google.com/maps/search/?api=1&query=Restaurante+Toro+Bravo+Hotel+Mi+Linda+Tierra+Ciudad+Quesada',
-  hotel:'../index.html',             // al mover a su propio dominio: URL del sitio del hotel
+  hotel:'',                          // URL del sitio del hotel cuando esté publicado (vacío = el nombre sale sin enlace)
   horario:'',                        // PENDIENTE: p. ej. 'Martes a domingo, 12:00 m. a 10:00 p. m.'
   reservasEndpoint:'',               // Opcional: URL que recibe la reserva (Supabase, Formspree, Google Apps Script). Vacío = se confirma por WhatsApp.
-  creditos:false,                    // true = muestra "Créditos de las fotos" bajo la carta (obligatorio al publicar con fotos CC BY / CC BY-SA)
+  creditos:true,                     // true = muestra "Créditos de las fotos" bajo la carta (obligatorio al publicar con fotos CC BY / CC BY-SA)
   redes:{instagram:'https://www.instagram.com/torobravoresta/',facebook:'https://www.facebook.com/profile.php?id=61595210606998',tiktok:''}
 };
 
@@ -447,7 +447,7 @@ const MENU=[
    Hoy todas son fotos libres de Wikimedia Commons, recortadas y con ajuste de color. Al tener fotos propias, reemplazá el archivo y quitá ref y cr. */
 const FOTOS={
   'Rib Eye Premium Angus':{f:'rib-eye.jpg',ref:1,cr:{a:'Tim Reckmann',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Medium-rare_Steak_mit_Kr%C3%A4utern.jpg'}},
-  'Gallón Sancarleño':{f:'gallon-sancarleno.jpg',ref:1,cr:{a:'jeffreyw',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Flat_iron_steak_with_chimichurri_(9680394407).jpg'}},
+  'Gallón Sancarleño':{f:'gallon-sancarleno.jpg'}, // foto propia (Instagram @torobravoresta)
   'Toro Bravo Black':{f:'toro-bravo-black.jpg',ref:1,cr:{a:'Guilhem Vellut from Paris, France',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Hamburger_Montagnard,_Bistro_Burger,_Montparnasse,_Paris_003.jpg'}},
   'Las Ahumadas del Toro':{f:'las-ahumadas.jpg',ref:1,cr:{a:'WordRidden from Brighton, United Kingdom',l:'CC BY 2.0',lu:'https://creativecommons.org/licenses/by/2.0/',src:'https://commons.wikimedia.org/wiki/File:Glacier_Brewhouse_-_BBQ_ribs_(2855239227).jpg'}},
   'Medallones La Embestida':{f:'la-embestida.jpg',ref:1,cr:{a:'Nemracc',l:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0/',src:'https://commons.wikimedia.org/wiki/File:Inn,_Gasthaus_Heinemann_in_Bremke-Gleichen.jpg'}},
@@ -467,6 +467,10 @@ const FOTOS={
 /* Galería "Desde nuestra cocina": fotos reales en img/galeria/. f = archivo, t = pie de foto, a = descripción para lectores de pantalla.
    Si se sabe el plato exacto, conviene además ponerlo en FOTOS para que salga junto a su precio en la carta. */
 const GALERIA=[
+  {f:'medallon-lomito-prime.jpg',t:'Medallón de lomito Prime, salsa de vino tinto y remolacha',a:'Medallón de lomito Prime tajado sobre salsa de vino tinto y remolacha, en plato de cerámica'},
+  {f:'robalo-huancaina.jpg',t:'Róbalo a la huancaína, nuestro guiño a la cocina peruana',a:'Filete de róbalo dorado sobre salsa a la huancaína, servido en tabla de madera'},
+  {f:'risotto.jpg',t:'El risotto que acompaña el medallón de lomito',a:'Risotto cremoso con brotes frescos, en plato hondo'},
+  {f:'corte-y-vino.jpg',t:'Medallón de lomito y una copa de vino tinto',a:'Medallón en salsa oscura servido en tabla de madera, junto a una copa de vino tinto'},
   {f:'entradas-evento-1.jpg',t:'Entradas que servimos en un evento',a:'Plato de entrada con canasta crujiente rellena de queso crema a las hierbas, tomate, lechuga crespa y reducción balsámica, con más platos iguales detrás'},
   {f:'entradas-evento-2.jpg',t:'Entradas de evento, listas para servir',a:'Hileras de platos con la misma entrada: canasta crujiente, queso crema, rodaja de tomate y lechuga crespa'},
 ];
@@ -555,7 +559,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-wa]');if(!
   if(k==='catering')t='Hola, Toro Bravo. Quisiera cotizar catering para un evento (fecha, cantidad de personas y lugar).';
   w.href=waLink(t);w.target='_blank';w.rel='noopener'});
 $('hours').textContent=CONFIG.horario||'Consultá el horario por WhatsApp al 8980 3030.';
-$('mapBtn').href=CONFIG.mapa;$('hotelLink').href=CONFIG.hotel;
+$('mapBtn').href=CONFIG.mapa;if(CONFIG.hotel)$('hotelLink').href=CONFIG.hotel;else{$('hotelLink').removeAttribute('href');$('hotelLink').removeAttribute('style')}
 $('social').innerHTML=Object.entries(CONFIG.redes).filter(([,u])=>u).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${k[0].toUpperCase()+k.slice(1)}</a>`).join('')+'<a href="#carta">La carta</a><a href="#reservar">Reservas</a>';
 if(REVIEWS.length){$('resenas').classList.add('on');$('rv').innerHTML=REVIEWS.map(r=>`<blockquote>“${esc(r.t)}”<cite>${esc(r.a)} · ${esc(r.s)}</cite></blockquote>`).join('')}
 

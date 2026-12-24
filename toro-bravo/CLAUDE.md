@@ -18,9 +18,10 @@ Sitio estático (un solo `index.html` con CSS y JS integrados, sin dependencias 
 - `CONFIG.redes`, `CONFIG.mapa`, `CONFIG.hotel`.
 - `MENU` — la carta (fuente: Menú de Cartilla). `cut:1` la muestra en "Cortes del Toro"; `star:1` es el corte insignia.
 - `FOTOS` — foto por plato en `img/platos/` (clave = nombre exacto del plato; también `Bebidas` para la foto de encabezado). Los 5 cortes salen grandes (1600×1200); el resto, como miniatura cuadrada en la carta (480×480). `ref:1` = foto referencial (muestra el aviso); `cr` = créditos de la foto.
-- Hoy las 17 fotos de platos son **referenciales**: fotos libres de Wikimedia Commons (CC0, CC BY, CC BY-SA), recortadas y con ajuste de color. Autores y licencias en `img/platos/CREDITOS.md`.
-- `CONFIG.creditos` — `false` mientras el sitio es borrador. **Antes de publicar** con estas fotos, ponelo en `true` (las licencias CC BY / CC BY-SA exigen dar crédito) o reemplazalas por fotos propias.
-- `GALERIA` — fotos reales en `img/galeria/` para la sección "Desde nuestra cocina" (`f` archivo, `t` pie de foto, `a` descripción). Vacío = la sección no se muestra. Si se conoce el plato exacto, ponelo también en `FOTOS`. Hoy tiene dos fotos de entradas servidas en un evento (no son un plato de la carta), reencuadradas a 4:5 (1000×1250) y editadas: balance de blancos en los platos, más calidez, medios más claros, nitidez y viñeta suave.
+- El Gallón Sancarleño usa foto propia (Instagram @torobravoresta, publicación "A la parrilla para compartir"). Las otras 16 fotos de platos son **referenciales**: fotos libres de Wikimedia Commons (CC0, CC BY, CC BY-SA), recortadas y con ajuste de color. Autores y licencias en `img/platos/CREDITOS.md`.
+- `CONFIG.creditos` — `true`: el sitio está publicado y las licencias CC BY / CC BY-SA exigen dar crédito. Solo se puede poner en `false` cuando no quede ninguna foto referencial.
+- `CONFIG.hotel` — vacío mientras el sitio del hotel no esté publicado (el nombre del hotel sale sin enlace).
+- `GALERIA` — fotos reales en `img/galeria/` para la sección "Desde nuestra cocina" (`f` archivo, `t` pie de foto, `a` descripción). Vacío = la sección no se muestra. Si se conoce el plato exacto, ponelo también en `FOTOS`. Hoy tiene: medallón de lomito Prime, róbalo a la huancaína, el risotto y un medallón con vino (de Instagram, 1000×1250; no están en la carta, por eso van aquí y sin precio), y dos fotos de entradas servidas en un evento, reencuadradas a 4:5 y editadas.
 - `REVIEWS` — solo reseñas reales con permiso; vacío = la sección no se muestra.
 
 ## Términos de la carne
@@ -31,7 +32,10 @@ En Costa Rica el término más crudo se dice **azul** (no "rojo"). La guía mues
 - 44 px mínimos en botones y campos; inputs a 16 px o más.
 - Imágenes JPG, máx. 1600 px de ancho, calidad ~80.
 
+## Publicación
+- Publicado en Vercel, proyecto `restaurantorobravo`, desde la carpeta `toro-bravo/` como raíz del sitio.
+
 ## Pendientes
 - Logo de Toro Bravo en PNG/SVG (hoy se usa una marca tipográfica).
-- Fotos reales de platos para reemplazar las referenciales (mismo nombre de archivo en `img/platos/`; quitar `ref` y `cr` en `FOTOS`). Instagram @torobravoresta pide iniciar sesión, así que esas fotos hay que descargarlas desde la cuenta y subirlas. Alternativa: generarlas en ChatGPT Plus con `img/platos/PROMPTS-IA.md`.
+- Fotos reales de platos para reemplazar las referenciales (mismo nombre de archivo en `img/platos/`; quitar `ref` y `cr` en `FOTOS`). La vista pública de Instagram (`instagram.com/torobravoresta/embed/`) solo trae las 6 publicaciones más recientes; las más viejas hay que bajarlas desde la cuenta. Alternativa: generarlas en ChatGPT Plus con `img/platos/PROMPTS-IA.md`.
 - Horario, TikTok (si hay), enlace exacto de Google Maps y dominio.

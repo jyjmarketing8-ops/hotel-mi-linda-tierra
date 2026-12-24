@@ -3,12 +3,13 @@
 Fotos libres de [Wikimedia Commons](https://commons.wikimedia.org), usadas como **referencia** mientras hay fotos propias de la cocina de Toro Bravo.
 Todas fueron recortadas y con ajuste de color (cambios hechos para este sitio). Las adaptadas de fotos **CC BY-SA** se comparten con la misma licencia.
 
-> Mientras el sitio sea borrador, los créditos no se muestran en la página. **Antes de publicarlo** con estas fotos, poné `CONFIG.creditos:true` en `index.html` (las licencias CC BY y CC BY-SA exigen dar crédito), o reemplazalas por fotos propias.
+> Los créditos se muestran en la página ("Créditos de las fotos", bajo la carta) porque `CONFIG.creditos` está en `true`: las licencias CC BY y CC BY-SA lo exigen. Si una foto se reemplaza por una propia, borrá su fila aquí y quitá `ref` y `cr` en `FOTOS`.
+>
+> `gallon-sancarleno.jpg` ya es foto propia (Instagram @torobravoresta), por eso no está en esta tabla.
 
 | Archivo | Plato | Foto original | Autor | Licencia |
 |---|---|---|---|---|
 | `rib-eye.jpg` | Rib Eye Premium Angus | [Medium-rare Steak mit Kräutern.jpg](https://commons.wikimedia.org/wiki/File:Medium-rare_Steak_mit_Kr%C3%A4utern.jpg) | Tim Reckmann | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
-| `gallon-sancarleno.jpg` | Gallón Sancarleño | [Flat iron steak with chimichurri (9680394407).jpg](https://commons.wikimedia.org/wiki/File:Flat_iron_steak_with_chimichurri_(9680394407).jpg) | jeffreyw | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `toro-bravo-black.jpg` | Toro Bravo Black | [Hamburger Montagnard, Bistro Burger, Montparnasse, Paris 003.jpg](https://commons.wikimedia.org/wiki/File:Hamburger_Montagnard,_Bistro_Burger,_Montparnasse,_Paris_003.jpg) | Guilhem Vellut from Paris, France | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `las-ahumadas.jpg` | Las Ahumadas del Toro | [Glacier Brewhouse - BBQ ribs (2855239227).jpg](https://commons.wikimedia.org/wiki/File:Glacier_Brewhouse_-_BBQ_ribs_(2855239227).jpg) | WordRidden from Brighton, United Kingdom | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | `la-embestida.jpg` | Medallones La Embestida | [Inn, Gasthaus Heinemann in Bremke-Gleichen.jpg](https://commons.wikimedia.org/wiki/File:Inn,_Gasthaus_Heinemann_in_Bremke-Gleichen.jpg) | Nemracc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
