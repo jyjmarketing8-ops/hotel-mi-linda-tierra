@@ -137,6 +137,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 <style>
 .ns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .ns .mis{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.ns .mis b{color:var(--olive);font-size:14px}
+.ns .det{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 38%;border-radius:20px;margin-top:16px}
 :root[data-theme=dark] .ns .mis b{color:var(--sage)}
 .tl{list-style:none;margin:0;padding:0;position:relative}.tl::before{content:"";position:absolute;left:58px;top:8px;bottom:8px;width:2px;background:var(--line)}
 .tl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;padding:10px 0}
@@ -150,6 +151,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
     <h2>Quiénes somos</h2>
     <p class="lead">Nacimos en 2001 como un pequeño hospedaje en Ciudad Quesada. Nuestro nombre se inspira en el himno de San Carlos: representa pertenencia, naturaleza, tradición y el orgullo por nuestra tierra.</p>
     <div class="mis"><b>Nuestra promesa</b><p style="margin-top:6px">Hacer que cada huésped se sienta genuinamente bienvenido, desde la primera consulta hasta la despedida.</p></div>
+    <img class="det" src="img/toalla-bordada.jpg" alt="Toalla del hotel con el logo de Mi Linda Tierra bordado" loading="lazy">
   </div>
   <ol class="tl">
     <li><b>2001</b><div><strong>El comienzo</strong><span>Cerca de diez habitaciones y una infraestructura sencilla.</span></div></li>
@@ -230,7 +232,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
   <h2>Todo en un mismo lugar</h2>
   <p class="lead">Despertá con desayuno típico, pasá la tarde en la piscina, relajate en el jacuzzi y volvé a descansar, sin salir del hotel.</p>
   <div class="exp">
-    <figure><img src="img/deluxe-balcon.jpg" alt="Vista desde el balcón de una habitación Deluxe hacia la vegetación" loading="lazy"><figcaption>Balcón Deluxe</figcaption></figure>
+    <figure><img src="img/deluxe-vista.jpg" alt="Habitación Deluxe con ventanales y balcón hacia la vegetación" loading="lazy"><figcaption>Balcón Deluxe</figcaption></figure>
     <div class="tiles" id="tiles"></div>
   </div>
   <div class="bf"><b>6:30<br>9:30</b><p><strong style="color:#fff">El desayuno, el primer gesto de hospitalidad del día.</strong><br>Desayuno típico costarricense con gallo pinto, huevo, plátano, salchichón o queso, café y jugo de naranja 100% natural. También omelette.</p></div>
@@ -395,7 +397,7 @@ const ROOMS={
     {n:'Standard Doble',beds:'2 camas matrimoniales',cap:4,img:'standard-doble',d:'Para parejas, familias pequeñas o compañeros de viaje de trabajo.'},
     {n:'Standard Triple',beds:'2 individuales + 1 matrimonial',cap:4,img:'standard-triple',d:'Más flexibilidad para familias y grupos pequeños.'}]},
   deluxe:{label:'Deluxe',items:[
-    {n:'Deluxe Sencilla',beds:'1 cama Queen',cap:2,img:'deluxe-habitacion',d:'Más comodidad y tranquilidad para parejas y viajeros individuales.',pet:1},
+    {n:'Deluxe Sencilla',beds:'1 cama Queen',cap:2,img:'deluxe-cama',d:'Más comodidad y tranquilidad para parejas y viajeros individuales.',pet:1},
     {n:'Deluxe Doble',beds:'2 camas Queen',cap:4,img:'deluxe-balcon',d:'Amplitud y versatilidad para familias, parejas o grupos pequeños.',pet:1},
     {n:'Deluxe Triple',beds:'3 camas Queen',cap:6,img:'fachada-deluxe',d:'Espacio para compartir en familia o grupo con mayor comodidad.',pet:1}]},
   familiar:{label:'Familiares',items:[
@@ -414,7 +416,7 @@ const EXP=[
   ['Agua y menos plástico','Dispensadores de agua potable y máquina de hielo.','M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z']
 ];
 const KIT=['Correa','Bowl para alimento','Bowl para agua','Pad de silicona','Cobijita','Shampoo para mascotas','Perfume','Talco','Cepillo','Snack','Juguete','Botella con bebedero','Toallas de papel','Pads de entrenamiento','Bolsas biodegradables','Desinfectante','Tarjeta de veterinario de emergencia'];
-const GAL=[['edificio-deluxe','Edificio Deluxe'],['toro-bravo-entrada','Restaurante Toro Bravo'],['fachada-deluxe','Entrada del hotel'],['deluxe-habitacion','Habitación Deluxe'],['deluxe-balcon','Balcón Deluxe'],['standard-doble','Standard Doble'],['standard-triple','Standard Triple'],['standard-matrimonial','Habitación Standard'],['standard-escritorio','Espacio de trabajo'],['toro-bravo-rotulo','Toro Bravo'],['bano','Baño'],['pasillo','Pasillo Deluxe'],['edificio-standard','Edificio Standard'],['escaleras','Accesos']];
+const GAL=[['edificio-deluxe','Edificio Deluxe'],['deluxe-vista','Habitación Deluxe con balcón'],['toro-bravo-entrada','Restaurante Toro Bravo'],['jardin-deluxe','Jardín del Edificio Deluxe'],['deluxe-cama','Habitación Deluxe'],['fachada-deluxe','Entrada del hotel'],['toalla-bordada','Toalla bordada del hotel'],['deluxe-habitacion','Escritorio en habitación Deluxe'],['deluxe-balcon','Balcón Deluxe'],['standard-doble','Standard Doble'],['standard-triple','Standard Triple'],['standard-matrimonial','Habitación Standard'],['standard-escritorio','Espacio de trabajo'],['toro-bravo-rotulo','Toro Bravo'],['bano','Baño'],['pasillo','Pasillo Deluxe'],['edificio-standard','Edificio Standard'],['escaleras','Accesos']];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

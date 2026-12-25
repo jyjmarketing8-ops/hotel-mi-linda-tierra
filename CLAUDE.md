@@ -27,6 +27,11 @@ Todo lo configurable está en el `<script>` al final de `index.html`:
 
 Los botones con `data-wa="..."` abren WhatsApp con un mensaje ya escrito; los textos están en el manejador de clics de `data-wa`.
 
+## Publicaciones para redes
+En `publicaciones/<campaña>/` van los JPG listos para subir, `textos.md` con los textos y `fuente/` con los archivos editables.
+- `navidad-2026`: la idea es la lámpara de mosaico de las habitaciones Deluxe como esfera de Navidad. Para cambiar un texto, editá `fuente/publicaciones.html` y corré `node exportar.js` en `fuente/` (requiere Playwright y Poppins). `esferas.py` genera las esferas y la huella.
+- Medidas: publicación 1080×1350, historia 1080×1920 (dejar libres 250 px arriba y 300 px abajo).
+
 ## Reglas
 - No inventar precios, horarios, reseñas ni datos que no estén en el Libro de Marca o que no confirme el hotel.
 - Mantener 44 px mínimos en botones y campos; inputs a 16 px para que el iPhone no haga zoom.

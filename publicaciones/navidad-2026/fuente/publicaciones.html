@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Publicaciones navideñas 2026 · Hotel Mi Linda Tierra</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: la lámpara de mosaico de las habitaciones Deluxe es la esfera de Navidad del hotel.
+   Todo cuelga de un cable negro desde el borde de arriba. Un solo recurso, siete publicaciones.
+   Cada diseño es un <section class="p">; .h es la versión historia (1080×1920). */
+:root{--olive:#506838;--olive-d:#3c4f2a;--noche:#25311a;--sage:#B8C070;--terra:#B5651D;--crema:#F6F1E6;--tinta:#2B3320}
+*{box-sizing:border-box;margin:0}body{background:#999;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--crema);flex:none}
+.p.h{height:1920px}
+.p>*{position:absolute}
+.t{font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.s{font-size:32px;line-height:1.42;font-weight:400;letter-spacing:-.005em}
+.wa{font-size:30px;font-weight:500;line-height:1.35;letter-spacing:-.005em}
+.esf{z-index:1}.esf img{position:absolute;left:0;width:100%;display:block}.esf i{position:absolute;left:50%;background:#181511;transform:translateX(-50%);top:0}
+.halo{border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.42),rgba(255,180,80,.13) 55%,transparent);mix-blend-mode:screen}
+/* grano muy leve: evita franjas en los degradados al comprimir en redes */
+.grano::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* 1 · Feliz Navidad */
+.n1{background:radial-gradient(120% 80% at 50% 38%,#5b7541 0%,#445a30 42%,#2b391e 100%)}
+/* 2 · Navidad verde */
+.n2{background:var(--crema);color:var(--tinta)}
+.bola{border-radius:50%;overflow:hidden;background:#181511}
+.bola img{position:absolute;max-width:none}
+.bola::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(38% 22% at 27% 21%,rgba(255,255,255,.42),transparent 70%);box-shadow:inset 0 0 0 9px #181511,inset -36px -46px 90px rgba(12,18,6,.5)}
+/* 3 · La luz encendida */
+.n3{background:#33462a}
+/* 4 · Arbolito */
+.n4{background:var(--terra)}
+/* 5 · Toalla */
+.n5{background:#1b1b1b}
+/* 6 · Patitas */
+.n6{background:var(--sage);color:var(--tinta)}
+/* 7 · 2027 */
+.n7{background:var(--olive)}
+</style></head><body><script>
+const IMG='../../../img/';
+// esfera(x, y, diámetro, color): x,y es el centro de la esfera; el cable baja solo desde el borde superior
+const esfera=(x,y,d,c='ambar',halo=0)=>{const w=d*500/440,h=w*1.24,top=y-w*.76,grosor=Math.max(3,w*.011);
+  return (halo?`<div class="halo" style="left:${x-d*halo/2}px;top:${y-d*halo/2}px;width:${d*halo}px;height:${d*halo}px"></div>`:'')+
+  `<div class="esf" style="left:${x-w/2}px;top:0;width:${w}px;height:${y+d/2}px"><i style="width:${grosor}px;height:${top+w*.192}px"></i><img src="esfera-${c}.png" style="top:${top}px"></div>`};
+const logo=(tipo,w,css)=>{ // compensa el aire transparente del PNG sin recortar el logo
+  return `<img src="${IMG}logo_${tipo}.png" alt="Hotel Mi Linda Tierra" style="width:${w}px;${css}">`};
+const P=[];
+
+/* 1 — las lámparas dibujan la montaña del hotel y debajo va el saludo, igual que en el logo */
+const n1=(h)=>{const H=h?1920:1350,dy=h?250:0;
+  const L=[[90,604,112,'ambar'],[192,512,104,'oliva'],[292,424,122,'ambar'],[394,330,108,'terracota'],[478,268,92,'salvia'],[588,196,156,'ambar'],[698,304,108,'terracota'],[798,404,126,'ambar'],[898,512,104,'salvia'],[990,610,112,'ambar']];
+  P.push([h?'historia-1-feliz-navidad':'1-feliz-navidad',`<section class="p grano n1${h?' h':''}">${L.map(([x,y,d,c])=>esfera(x,y+dy,d,c,3.4)).join('')}
+  <h1 class="t" style="left:0;right:0;top:${650+dy}px;text-align:center;font-size:178px;line-height:.98">Feliz<br>Navidad</h1>
+  <p class="s" style="left:0;right:0;top:${1018+dy}px;text-align:center">Gracias por sentir nuestra tierra<br>también como tuya.</p>
+  ${logo('white',228,`left:${540-228*.471}px;top:${1112+dy+(h?24:0)}px`)}</section>`])};
+n1(0);n1(1);
+
+/* 2 — la vista real de la habitación, dentro de una esfera */
+const n2=(h)=>{const D=h?930:830,cx=540,cy=h?860:512,w=D*500/440,t=cy-D/2,k=D/733*1.02;
+  P.push([h?'historia-2-navidad-verde':'2-navidad-verde',`<section class="p n2${h?' h':''}">
+  <div class="bola" style="left:${cx-D/2}px;top:${t}px;width:${D}px;height:${D}px"><img src="${IMG}deluxe-vista.jpg" style="width:${1084*k}px;left:${-96*k}px;top:${-8*k}px"></div>
+  <svg style="left:${cx-180}px;top:0" width="360" height="${t+58}" viewBox="0 0 360 ${t+58}"><g fill="#181511" transform="translate(180 ${t})"><rect x="-4" y="${-t}" width="8" height="${t-50}"/><path d="M-46-66H46L15-40C18-12 60 0 150 36C120 52 60 46 0 46S-120 52-150 36C-60 0-18-12-15-40Z"/></g></svg>
+  <h1 class="t" style="left:72px;top:${h?1372:962}px;font-size:84px">Nuestra Navidad<br>no es blanca. Es verde.</h1>
+  ${logo('color',210,`left:72px;top:${h?1588:1158}px`)}
+  <p class="wa" style="right:72px;top:${h?1648:1222}px;text-align:right">Reservá por WhatsApp<br>8521 2626</p></section>`])};
+n2(0);n2(1);
+
+/* 3 — la lámpara real de la habitación, encendida; la pared se prolonga hacia arriba */
+const n3=(h)=>{const k=1080/772,ox=536,H=h?1920:1350,dy=h?250:0,top=H-735*k+(h?0:40);
+  P.push([h?'historia-3-la-luz-encendida':'3-la-luz-encendida',`<section class="p grano n3${h?' h':''}">
+  <div style="inset:0;background:linear-gradient(90deg,#465c3a 0%,#4b633d 34%,#3d5230 70%,#2c3c24 100%)"></div>
+  <div style="left:0;top:${top}px;width:1080px;height:${735*k}px;overflow:hidden;-webkit-mask:linear-gradient(#0000 0,#000 220px)"><img src="${IMG}deluxe-cama.jpg" style="position:absolute;max-width:none;width:${1308*k}px;left:${-ox*k}px;top:0"></div>
+  <div style="left:${(822-ox)*k-1.6}px;top:0;width:3.4px;height:${top+214}px;background:#20231a"></div>
+  ${esfera(92,(h?520:300),104,'terracota',3)}${esfera(212,(h?300:158),132,'ambar',3.2)}
+  <div style="inset:auto 0 0;height:${h?760:420}px;background:linear-gradient(transparent,rgba(22,30,15,.88)${h?" 62%":""})"></div>
+  <h1 class="t" style="left:468px;top:${84+dy+(h?40:0)}px;font-size:102px">Dejamos<br>la luz<br>encendida<br>para vos.</h1>
+  <p class="s" style="left:72px;bottom:${h?330:74}px;font-size:34px">Feliz Navidad<br>desde Ciudad Quesada.</p>
+  ${logo('white',224,`right:50px;bottom:${h?294:38}px`)}</section>`])};
+n3(0);n3(1);
+
+/* 4 — la palmera del jardín como arbolito */
+const n4=()=>{const k=770/513,L=310,T=-46,q=(x,y)=>[L+x*k,T+y*k];
+  const ruta=[[130,236],[92,268],[170,300],[60,338],[206,372],[72,420],[196,452],[34,500],[170,540]].map(([x,y])=>q(x,y));
+  // curva suave por los puntos (Catmull-Rom)
+  const curva=pts=>{let d=`M${pts[0]}`;for(let i=0;i<pts.length-1;i++){const a=pts[i-1]||pts[i],b=pts[i],c=pts[i+1],e=pts[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6*1.25} ${b[1]+(c[1]-a[1])/6*1.25} ${c[0]-(e[0]-b[0])/6*1.25} ${c[1]-(e[1]-b[1])/6*1.25} ${c}`}return d};
+  const [sx,sy]=q(130,214);
+  const punta=(r1,r2)=>[...Array(10)].map((_,i)=>{const r=i%2?r2:r1,a=-Math.PI/2+i*Math.PI/5;return [sx+r*Math.cos(a),sy+r*Math.sin(a)]});
+  const v=punta(66,27),estrella=v.map((p,i)=>{const n=v[(i+1)%10];return `<path d="M${sx} ${sy}L${p}L${n}Z" fill="${['#ffd67a','#e79a2c','#ffe3a0','#d98620','#ffcf6b','#c9741a','#f7b745','#b5651d','#ffdc8c','#e8a035'][i]}"/>`}).join('');
+  P.push(['4-nuestro-arbolito',`<section class="p n4">
+  <div style="left:${L}px;top:0;width:770px;height:${732*k+T-20}px;overflow:hidden"><img src="${IMG}jardin-deluxe.jpg" style="position:absolute;width:770px;top:${T}px;left:0"></div>
+  <svg id="luces" style="inset:0" width="1080" height="1350" viewBox="0 0 1080 1350" fill="none"><defs><radialGradient id="lz"><stop stop-color="#fff6d8"/><stop offset=".16" stop-color="#ffe7a6"/><stop offset=".3" stop-color="#ffc453" stop-opacity=".62"/><stop offset="1" stop-color="#ffb340" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="${sx}" cy="${sy}" r="150" fill="url(#lz)" opacity=".55"/>
+   <path class="g" d="${curva(ruta)}" stroke="#23301a" stroke-width="3.4"/><g stroke="#2a1604" stroke-width=".8" stroke-linejoin="round">${estrella}</g></svg>
+  ${esfera(84,236,116,'ambar',2.6)}${esfera(238,420,102,'salvia')}${esfera(160,640,158,'ambar',2.4)}
+  <h1 class="t" style="left:72px;top:1066px;font-size:92px">Nuestro arbolito<br>creció en el jardín.</h1>
+  <p class="s" style="left:74px;top:1277px;font-size:30px">Feliz Navidad desde Ciudad Quesada, San Carlos.</p>
+  ${logo('white',214,'left:54px;top:786px')}</section>`])};
+n4();
+
+/* 5 — la toalla bordada ya viene envuelta */
+const n5=()=>{const k=1.24,H=1350,ox=196,top=H-727*k,X=x=>(x-ox)*k,Y=y=>top+y*k;
+  const x0=X(318),x1=X(392),yA=Y(93),yB=Y(546);
+  P.push(['5-regalate-descanso',`<section class="p n5">
+  <div style="left:0;top:${top}px;width:1080px;height:${727*k}px;overflow:hidden;-webkit-mask:linear-gradient(#0000 0,#000 120px)"><img src="${IMG}toalla-bordada.jpg" style="position:absolute;max-width:none;width:${1264*k}px;left:${-ox*k}px;top:0;filter:brightness(1.22) contrast(1.05)"></div>
+  <svg style="inset:0" width="1080" height="${H}" viewBox="0 0 1080 ${H}"><defs>
+    <filter id="bl" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="14"/></filter><filter id="sm" x="-40%" width="180%"><feDropShadow dx="7" dy="3" stdDeviation="7" flood-opacity=".6"/></filter>
+    <linearGradient id="cin" x1="0" x2="1" y2=".12"><stop stop-color="#a85a18"/><stop offset=".08" stop-color="#bf6c21"/><stop offset=".5" stop-color="#c8742a"/><stop offset=".93" stop-color="#b5651d"/><stop offset="1" stop-color="#96500f"/></linearGradient>
+    <linearGradient id="la" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9822f"/><stop offset=".55" stop-color="#b5651d"/><stop offset="1" stop-color="#7d3f0c"/></linearGradient>
+    <linearGradient id="lb" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#d9822f"/><stop offset=".55" stop-color="#b5651d"/><stop offset="1" stop-color="#7d3f0c"/></linearGradient></defs>
+   <clipPath id="rc"><path d="M${x0} ${yA+3}Q${(x0+x1)/2} ${yA-5} ${x1} ${yA+4}L${x1+4} ${yB-2}Q${(x0+x1)/2} ${yB+7} ${x0+2} ${yB+1}Z"/></clipPath>
+   <path d="M${x0} ${yA+3}Q${(x0+x1)/2} ${yA-5} ${x1} ${yA+4}L${x1+4} ${yB-2}Q${(x0+x1)/2} ${yB+7} ${x0+2} ${yB+1}Z" fill="url(#cin)" filter="url(#sm)"/>
+   <image href="${IMG}toalla-bordada.jpg" x="${-ox*k}" y="${top}" width="${1264*k}" height="${727*k}" clip-path="url(#rc)" style="mix-blend-mode:soft-light" opacity=".28"/>
+   <ellipse cx="${(x0+x1)/2}" cy="${yA+34}" rx="92" ry="34" fill="#000" opacity=".38" filter="url(#bl)"/>
+   <g transform="translate(${(x0+x1)/2} ${yA-2})">
+    <path d="M-10 6C-50 40-96 66-112 128L-78 112L-58 142C-44 92-20 50 8 16Z" fill="#8a470f"/><path d="M10 6C48 36 92 58 116 112L80 106L66 138C46 92 22 50-8 16Z" fill="#9a5214"/>
+    <path d="M0 4C-40-74-128-104-160-66C-184-34-140 28-60 30C-30 30-10 20 0 4Z" fill="url(#la)"/><path d="M0 4C-44-34-92-52-124-42C-142-34-124 2-74 12C-44 18-16 14 0 4Z" fill="#6d360a"/>
+    <path d="M0 4C40-74 128-104 160-66C184-34 140 28 60 30C30 30 10 20 0 4Z" fill="url(#lb)"/><path d="M0 4C44-34 92-52 124-42C142-34 124 2 74 12C44 18 16 14 0 4Z" fill="#6d360a"/>
+    <path d="M-25-20Q0-30 25-20Q32 6 24 30Q0 38-24 30Q-32 6-25-20Z" fill="#cf7828"/><path d="M-12-22Q-6 6-12 32M9-23Q5 6 11 33" stroke="#8f4a10" stroke-width="2.6" fill="none" opacity=".75"/></g></svg>
+  <h1 class="t" style="left:70px;top:92px;font-size:158px;line-height:1">Regalate<br>descanso.</h1>
+  <p class="wa" style="left:72px;bottom:58px">Feliz Navidad. Reservá por WhatsApp al 8521&nbsp;2626.</p></section>`])};
+n5();
+
+/* 6 — huella hecha de esferas */
+const n6=()=>{P.push(['6-viajan-todos',`<section class="p n6">
+  <div style="inset:auto 0 0;height:400px;background:var(--crema)"></div>
+  <svg style="inset:0" width="1080" height="700"><g stroke="#181511" stroke-width="5"><path d="M432 370V566M648 370V566"/></g></svg>
+  ${esfera(246,462,184,'ambar')}${esfera(432,290,204,'terracota')}${esfera(648,290,204,'ambar')}${esfera(834,462,184,'terracota')}
+  <img src="huella.png" style="left:${540-265}px;top:470px;width:530px">
+  <h1 class="t" style="left:72px;top:1000px;font-size:78px">En Navidad viajan todos.</h1>
+  <p class="s" style="left:74px;top:1106px;width:700px;font-size:30px">Recibimos mascotas en habitaciones Deluxe<br>seleccionadas, con Kit Patitas Felices.<br>WhatsApp 8521&nbsp;2626</p>
+  ${logo('color',226,'right:70px;top:1118px')}</section>`])};
+n6();
+
+/* 7 — bono: despedida del año */
+const n7=(h)=>{const H=h?1920:1350,dy=h?240:0;
+  P.push([h?'historia-7-nos-vemos-en-2027':'7-nos-vemos-en-2027',`<section class="p n7${h?' h':''}">
+  <div style="left:0;bottom:0;width:1080px;height:${h?700:690}px;overflow:hidden"><img src="${IMG}edificio-deluxe.jpg" style="position:absolute;max-width:none;height:730px;left:-60px;top:0"></div>
+  ${h?'':'<div style="inset:auto 0 0;height:330px;background:linear-gradient(transparent,rgba(24,33,15,.86))"></div>'}
+  <p class="t" style="left:72px;top:${72+dy}px;font-size:74px">Que el</p>
+  <div class="t" style="left:58px;top:${136+dy}px;font-size:400px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--sage)">2</div>
+  <div class="t" style="left:566px;top:${136+dy}px;font-size:400px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--sage)">27</div>
+  ${esfera(434,346+dy,268,'ambar',2)}
+  <p class="t" style="left:72px;top:${540+dy}px;font-size:74px">te traiga de vuelta.</p>
+  ${logo('white',230,`left:${h?70:52}px;${h?'top:908px':'bottom:28px'}`)}</section>`])};
+n7(0);n7(1);
+
+document.body.insertAdjacentHTML('beforeend',P.map(([id,x])=>x.replace('<section ',`<section id="${id}" `)).join(''));
+// bombillitos sobre la guirnalda
+document.querySelectorAll('#luces .g').forEach(g=>{const n=g.getTotalLength();let s='';for(let i=20;i<n;i+=46){const p=g.getPointAtLength(i);s+=`<circle cx="${p.x}" cy="${p.y+5}" r="30" fill="url(#lz)"/>`}g.insertAdjacentHTML('afterend',s)});
+</script></body></html>
