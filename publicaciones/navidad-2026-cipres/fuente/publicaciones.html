@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Navidad 2026, ciprés · Hotel Mi Linda Tierra</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* Fotos reales sobre una mesa clara, con una rama de ciprés encima. Todo centrado, una frase y el logo. */
+:root{--olive-d:#3c4f2a;--crema:#F6F1E6;--tinta:#2B3320}
+*{box-sizing:border-box;margin:0}body{background:#999;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;flex:none;font-family:Poppins,sans-serif;background:var(--crema);color:var(--tinta)}
+.p.h{height:1920px}.p>*{position:absolute}.osc{background:var(--olive-d);color:var(--crema)}
+.t{left:0;right:0;text-align:center;font-weight:300;letter-spacing:-.02em;line-height:1.22;font-size:58px}
+.g{font-size:112px;letter-spacing:-.035em;line-height:1.05}
+.foto{box-shadow:0 2px 5px rgba(60,45,20,.16),0 22px 46px -14px rgba(60,45,20,.34)}
+</style></head><body><script>
+const IMG='../../../img/',R=(new URLSearchParams(location.search).get('r')||'stock/recortes')+'/',P=[];
+const pieza=(id,h,html,clase='')=>P.push(`<section id="${h?'historia-':''}${id}" class="p ${clase}${h?' h':''}">${html}</section>`);
+// logos centrados por su dibujo, no por el borde del PNG
+const color=(y,w=200)=>`<img src="${IMG}logo_color.png" alt="Hotel Mi Linda Tierra" style="width:${w}px;top:${y}px;left:${540-w/2}px">`;
+const blanco=(y,w=218)=>`<img src="${IMG}logo_white.png" alt="Hotel Mi Linda Tierra" style="width:${w}px;top:${y-w*.175}px;left:${540-w*.471}px">`;
+
+for(const h of [0,1]){const d=h?270:0;
+pieza('1-feliz-navidad',h,`<img src="${R}esquina-arriba.png" style="right:0;top:0;width:${h?620:540}px"><img src="${R}esquina-abajo.png" style="left:0;bottom:0;width:${h?720:600}px">
+  <h1 class="t g" style="top:${520+d}px">Feliz Navidad</h1>${color(690+d,220)}`);
+
+pieza('2-navidad-verde',h,`<img class="foto" src="${IMG}deluxe-vista.jpg" style="left:100px;top:${230+d}px;width:880px">
+  <img src="${R}esquina-arriba.png" style="right:0;top:0;width:${h?560:400}px"><h1 class="t" style="top:${926+d}px">Nuestra Navidad es verde</h1>${color(1040+d)}`);
+
+pieza('3-la-luz-encendida',h,`<img src="${R}pared.jpg" style="left:0;bottom:${h?0:-60}px;width:1080px"><img src="${R}abeto.png" style="left:-160px;top:-60px;width:1400px;filter:brightness(.62) saturate(.85)">
+  <div style="left:0;right:0;bottom:0;height:${h?1000:560}px;background:linear-gradient(transparent,rgba(22,30,15,.86) ${h?60:80}%)"></div>
+  <h1 class="t" style="top:${h?1310:1086}px">Te dejamos la luz encendida</h1>${blanco(h?1424:1186,h?218:186)}`,'osc');
+
+pieza('7-nos-vemos-en-2027',h,`<img src="${R}abeto.png" style="left:-130px;top:0;width:${h?1700:1420}px;filter:drop-shadow(0 26px 26px rgba(10,16,4,.5)) brightness(.92)">
+  <h1 class="t g" style="top:${(h?800:620)}px;font-size:100px">Nos vemos<br>en 2027</h1>${blanco(h?1090:900,240)}`,'osc')}
+
+pieza('4-nuestro-arbolito',0,`<img class="foto" src="${IMG}jardin-deluxe.jpg" style="left:260px;top:90px;width:560px">
+  <img src="${R}ramita.png" style="left:96px;top:672px;width:410px;transform:rotate(-24deg)"><h1 class="t" style="top:980px">Nuestro arbolito</h1>${color(1090)}`);
+
+pieza('5-regalate-descanso',0,`<img src="${R}regalo-alto.jpg" style="left:0;top:0;width:1080px"><h1 class="t" style="top:1072px">Regalate descanso</h1>${color(1168,170)}`);
+
+pieza('6-viajan-todos',0,`<img src="${R}perro.jpg" style="left:-366px;top:0;height:1350px"><h1 class="t" style="top:92px">En Navidad viajan todos</h1>${color(200)}`);
+
+document.body.insertAdjacentHTML('beforeend',P.join(''));
+</script></body></html>

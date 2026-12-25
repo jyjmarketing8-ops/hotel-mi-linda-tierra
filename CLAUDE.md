@@ -29,7 +29,10 @@ Los botones con `data-wa="..."` abren WhatsApp con un mensaje ya escrito; los te
 
 ## Publicaciones para redes
 En `publicaciones/<campaña>/` van los JPG listos para subir, `textos.md` con los textos y `fuente/` con los archivos editables.
-- `navidad-2026`: la idea es la lámpara de mosaico de las habitaciones Deluxe como esfera de Navidad. Para cambiar un texto, editá `fuente/publicaciones.html` y corré `node exportar.js` en `fuente/` (requiere Playwright y Poppins). `esferas.py` genera las esferas y la huella.
+- **Estilo pedido por el cliente: minimalista.** Una foto real, una frase corta en Poppins 300 y el logo, todo centrado y con mucho aire. Navidad se nota por una rama de ciprés o abeto real, no por dibujos ni adornos. El teléfono va en el texto, no en la imagen.
+- `navidad-2026-cipres` es la serie vigente. `navidad-2026` es la primera propuesta (esferas de mosaico) y el cliente la descartó: no usarla de referencia.
+- Las ramas, el regalo y el perro son fotos gratuitas de Adobe Stock. Las originales no se suben porque el repositorio es público y la licencia no permite redistribuirlas; los números están en `fuente/recortar.py`.
+- Para cambiar un texto: editá `fuente/publicaciones.html` y corré `recortar.py`, `pared.py` y `exportar.js` en `fuente/` (requiere Playwright y Poppins).
 - Medidas: publicación 1080×1350, historia 1080×1920 (dejar libres 250 px arriba y 300 px abajo).
 
 ## Reglas

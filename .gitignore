@@ -3,3 +3,4 @@ Thumbs.db
 *.zip
 .vercel
 node_modules/
+publicaciones/*/fuente/stock/
